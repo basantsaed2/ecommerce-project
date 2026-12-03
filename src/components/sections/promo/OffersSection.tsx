@@ -44,21 +44,21 @@ export default function OffersSection({ title, subtitle }: OffersSectionProps) {
     ]);
 
     return (
-        <section className="w-full py-10 px-4 md:px-6">
+        <section className="w-full py-8 sm:py-10 px-3 sm:px-4 md:px-6">
             <div className="max-w-[1240px] mx-auto">
-                <div className="flex items-end justify-between gap-4 mb-8">
+                <div className="flex items-end justify-between gap-4 mb-6 sm:mb-8">
                     <div>
-                        <span className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[var(--color-text-muted)] mb-2">
+                        <span className="flex items-center gap-2 text-[11px] sm:text-xs font-black uppercase tracking-widest text-[var(--color-text-muted)] mb-1.5 sm:mb-2">
                             <Tag size={15} /> {subtitle || t.sections.limitedTimeDeal}
                         </span>
-                        <h2 className="text-3xl md:text-4xl font-black text-[var(--color-text)] tracking-tight">
+                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[var(--color-text)] tracking-tight">
                             {title || t.sections.specialOffers}
                         </h2>
                     </div>
                 </div>
 
                 {offerProducts.length > 0 ? (
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
                         {offerProducts.map((product, index) => (
                             <ProductCard key={`${product._id}-${index}`} product={product} />
                         ))}

@@ -42,19 +42,19 @@ export default function BestSellersSection({
     if (products.length === 0) return null;
 
     return (
-        <section className="w-full py-10 px-4 md:px-6">
+        <section className="w-full py-8 sm:py-10 px-3 sm:px-4 md:px-6">
             <div className="max-w-[1240px] mx-auto">
-                <div className="flex items-end justify-between gap-4 mb-8">
+                <div className="flex items-end justify-between gap-4 mb-6 sm:mb-8">
                     <div>
-                        <span className="flex items-center gap-2 text-xs font-black uppercase tracking-widest mb-2 text-[var(--color-text-muted)]">
+                        <span className="flex items-center gap-2 text-[11px] sm:text-xs font-black uppercase tracking-widest mb-1.5 sm:mb-2 text-[var(--color-text-muted)]">
                             <TrendingUp size={15} /> {subtitle || t.sections.topPerformers}
                         </span>
-                        <h2 className="text-3xl md:text-4xl font-black tracking-tight text-[var(--color-text)]">
+                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-[var(--color-text)]">
                             {title || t.sections.bestSellers}
                         </h2>
                     </div>
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
                     {products.map((product) => <ProductCard key={product._id} product={product} />)}
                 </div>
             </div>

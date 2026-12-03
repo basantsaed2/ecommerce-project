@@ -132,16 +132,12 @@ export default function ProfilePage() {
     if (!token) return null;
 
     return (
-        <div className="w-full px-4 md:px-12 min-h-screen bg-gray-50/50 py-6">
+        <div className="w-full px-3 sm:px-4 md:px-12 min-h-screen bg-gray-50/50 py-5 sm:py-6">
             <div className="w-full">
                 {/* Header Section */}
-                <div className="mb-10 flex flex-row items-end justify-between gap-6">
+                <div className="mb-6 sm:mb-10 flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        {/* <div className="flex items-center gap-2 text-secondary font-bold text-sm uppercase tracking-widest mb-2">
-                            <ShieldCheck size={16} />
-                            Account Settings
-                        </div> */}
-                        <h1 className="text-4xl md:text-5xl font-black text-primary tracking-tighter">
+                        <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-primary tracking-tighter">
                             {t.profile.heading}
                         </h1>
                     </div>
@@ -150,18 +146,18 @@ export default function ProfilePage() {
                             dispatch(logout());
                             router.push('/login');
                         }}
-                        className="flex items-center gap-2 px-6 py-3 bg-white border border-red-100 text-red-500 rounded-2xl font-bold hover:bg-red-50 transition-all active:scale-95 shadow-sm"
+                        className="flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-white border border-red-100 text-red-500 rounded-2xl text-sm font-bold hover:bg-red-50 transition-all active:scale-95 shadow-sm"
                     >
-                        <LogOut size={20} />
+                        <LogOut size={18} />
                         {t.profile.logout}
                     </button>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
                     {/* Left Column - Card */}
-                    <div className="lg:col-span-1 space-y-8">
+                    <div className="lg:col-span-1 space-y-6 sm:space-y-8">
                         {/* Profile Summary Card */}
-                        <div className="bg-white rounded-[40px] p-8 shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden relative group">
+                        <div className="bg-white rounded-3xl sm:rounded-[40px] p-6 sm:p-8 shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden relative group">
                             <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full -mr-16 -mt-16 blur-3xl transition-all group-hover:bg-secondary/10" />
 
                             <div className="relative flex flex-col items-center text-center">
@@ -237,7 +233,7 @@ export default function ProfilePage() {
 
                     {/* Right Column - Content */}
                     <div className="lg:col-span-2">
-                        <div className="bg-white rounded-[40px] p-8 md:p-12 shadow-xl shadow-gray-200/50 border border-gray-100 min-h-[600px]">
+                        <div className="bg-white rounded-3xl sm:rounded-[40px] p-5 sm:p-8 md:p-12 shadow-xl shadow-gray-200/50 border border-gray-100 min-h-[500px] sm:min-h-[600px]">
                             {activeTab === 'profile' ? (
                                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
                                     <section>

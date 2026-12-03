@@ -784,9 +784,9 @@ export default function CheckoutPage() {
 
     return (
         <>
-        <div className="store-themed-page w-full px-4 md:px-12 py-6 pb-24">
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
-                <h1 className="text-4xl font-black text-primary tracking-tight">{t.checkout.secureCheckoutTitle}</h1>
+        <div className="store-themed-page w-full px-3 sm:px-4 md:px-12 py-5 sm:py-6 pb-24">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 sm:mb-10">
+                <h1 className="text-2xl sm:text-4xl font-black text-primary tracking-tight">{t.checkout.secureCheckoutTitle}</h1>
                 {token ? (
                     <Link
                         href="/profile"
@@ -804,13 +804,13 @@ export default function CheckoutPage() {
                 )}
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-                <div className="lg:col-span-2 space-y-10">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+                <div className="lg:col-span-2 space-y-8 sm:space-y-10">
                     {/* Order Type Selection */}
                     <section>
-                        <div className="flex items-center gap-3 mb-6">
-                            <div className="w-10 h-10 bg-secondary/10 text-secondary rounded-xl flex items-center justify-center font-black">1</div>
-                            <h2 className="text-2xl font-black text-primary">{t.checkout.orderType}</h2>
+                        <div className="flex items-center gap-3 mb-5 sm:mb-6">
+                            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-secondary/10 text-secondary rounded-xl flex items-center justify-center font-black shrink-0">1</div>
+                            <h2 className="text-xl sm:text-2xl font-black text-primary">{t.checkout.orderType}</h2>
                         </div>
                         {isFetchingOt ? (
                             <div className="flex justify-center p-6"><Loader2 className="animate-spin text-gray-400" /></div>
@@ -1433,8 +1433,8 @@ export default function CheckoutPage() {
 
                 {/* Summary Sidebar */}
                 <div className="lg:col-span-1">
-                    <div className="theme-primary-surface bg-primary rounded-[40px] p-8 md:p-10 sticky top-32 shadow-2xl shadow-primary/30">
-                        <h2 className="text-2xl font-black mb-8 italic tracking-tighter">{t.checkout.orderSummary}</h2>
+                    <div className="theme-primary-surface bg-primary rounded-3xl sm:rounded-[40px] p-5 sm:p-8 md:p-10 sticky top-24 lg:top-32 shadow-2xl shadow-primary/30">
+                        <h2 className="text-xl sm:text-2xl font-black mb-6 sm:mb-8 italic tracking-tighter">{t.checkout.orderSummary}</h2>
 
                         <div className="space-y-4 mb-8 max-h-[40vh] overflow-y-auto pr-2 custom-scrollbar">
                             {items.map((item: any, i: number) => (
@@ -1514,9 +1514,9 @@ export default function CheckoutPage() {
                                 </div>
                             )}
 
-                            <div className="pt-6 flex justify-between items-center border-t border-white/10">
-                                <span className="text-xl font-black italic">{t.cart.total}</span>
-                                <span className="text-3xl font-black tracking-tight text-white">{finalTotal.toLocaleString()} <span className="text-base text-white/50">{t.common.currency}</span></span>
+                            <div className="pt-6 flex justify-between items-center border-t border-white/10 gap-2">
+                                <span className="text-lg sm:text-xl font-black italic">{t.cart.total}</span>
+                                <span className="text-2xl sm:text-3xl font-black tracking-tight text-white">{finalTotal.toLocaleString()} <span className="text-sm sm:text-base text-white/50">{t.common.currency}</span></span>
                             </div>
 
                             {paymentType === 'installment' && installmentPreview && (

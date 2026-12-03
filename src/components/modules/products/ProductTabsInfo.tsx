@@ -15,12 +15,12 @@ export default function ProductTabsInfo({ product, skuCode }: ProductTabsInfoPro
     const [activeTab, setActiveTab] = useState<'description' | 'specs' | 'shipping' | 'warranty'>('description');
 
     return (
-        <div className="bg-white border border-gray-100 rounded-[28px] p-6 shadow-sm mt-8">
+        <div className="bg-white border border-gray-100 rounded-2xl sm:rounded-[28px] p-4 sm:p-6 shadow-sm mt-6 sm:mt-8">
             {/* Tabs Header */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-gray-100 pb-4 mb-6">
+            <div className="flex flex-wrap items-center gap-2 border-b border-gray-100 pb-4 mb-5 sm:mb-6">
                 <button
                     onClick={() => setActiveTab('description')}
-                    className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all ${
+                    className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all ${
                         activeTab === 'description'
                             ? 'bg-primary text-white shadow-md'
                             : 'text-gray-700 hover:text-primary hover:bg-gray-50'
@@ -75,7 +75,7 @@ export default function ProductTabsInfo({ product, skuCode }: ProductTabsInfoPro
                             {getLocalized(product, 'description') || t.sections.detailedDescriptionSoon}
                         </p>
                         {product.ar_description && product.description !== product.ar_description && (
-                            <div className="p-4 bg-gray-50 rounded-2xl border border-gray-100 mt-4 text-right" dir="rtl">
+                            <div className="p-4 bg-gray-50 rounded-2xl border border-gray-100 mt-4 text-start" dir="rtl">
                                 <h4 className="font-bold text-gray-800 mb-1">{t.sections.arabicDescription}</h4>
                                 <p className="text-gray-600 text-sm leading-relaxed">{product.ar_description}</p>
                             </div>

@@ -34,12 +34,12 @@ export default function FavouritePage() {
     }
 
     return (
-        <div className="w-full px-4 md:px-12 lg:px-24 py-4">
+        <div className="w-full px-3 sm:px-4 md:px-12 lg:px-24 py-4 sm:py-6">
             {/* Header */}
-            <div className="flex items-center justify-between mb-10">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6 sm:mb-10">
                 <div>
-                    <h1 className="text-3xl font-black text-primary tracking-tighter flex items-center gap-3">
-                        <Heart size={28} className="text-red-500 fill-red-500" />
+                    <h1 className="text-2xl sm:text-3xl font-black text-primary tracking-tighter flex items-center gap-2.5 sm:gap-3">
+                        <Heart size={24} className="text-red-500 fill-red-500 sm:w-7 sm:h-7" />
                         {t.wishlist.title}
                     </h1>
                     <p className="text-gray-400 text-sm mt-1">
@@ -83,7 +83,7 @@ export default function FavouritePage() {
 
             {/* Items Grid — reuse ProductCard */}
             {!isLoading && wishlistItems.length > 0 && (
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-6">
                     {wishlistItems.map((item) => (
                         <ProductCard key={item._id} product={item as unknown as Product} />
                     ))}

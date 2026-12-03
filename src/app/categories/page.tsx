@@ -117,7 +117,7 @@ export default function CategoriesPage() {
         return (
             <div className="min-h-screen bg-gray-50/30 pb-20">
                 {/* ── Category Hero ───────────────────────────────────────── */}
-                <section className="relative h-[340px] md:h-[420px] flex items-end overflow-hidden">
+                <section className="relative h-[240px] sm:h-[340px] md:h-[420px] flex items-end overflow-hidden">
                     <img
                         src={(categoryDetail as any)?.banner || categoryInfo.image || undefined}
                         alt={getLocalized(categoryInfo)}
@@ -126,26 +126,26 @@ export default function CategoriesPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
 
                     {/* Breadcrumb */}
-                    <div className="absolute top-6 left-6 flex items-center gap-2 text-white/70 text-xs font-bold">
+                    <div className="absolute top-4 sm:top-6 inset-x-4 sm:inset-x-6 flex flex-wrap items-center gap-1.5 sm:gap-2 text-white/70 text-xs font-bold">
                         <Link href="/" className="hover:text-white transition-colors">{t.nav.home}</Link>
                         <ChevronRight size={14} />
                         <Link href="/categories" className="hover:text-white transition-colors">{t.nav.categories}</Link>
                         <ChevronRight size={14} />
-                        <span className="text-white">{categoryInfo.name}</span>
+                        <span className="text-white truncate max-w-[160px]">{categoryInfo.name}</span>
                     </div>
 
-                    <div className="relative z-10 w-full max-w-7xl mx-auto px-6 pb-10">
-                        <div className="flex items-end gap-5">
-                            <div className="w-20 h-20 rounded-2xl overflow-hidden border-4 border-white/20 shadow-2xl shrink-0">
+                    <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 pb-6 sm:pb-10">
+                        <div className="flex items-end gap-3 sm:gap-5">
+                            <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 sm:border-4 border-white/20 shadow-2xl shrink-0">
                                 <img
                                     src={categoryInfo.image || logoUrl || undefined}
                                     alt={categoryInfo.name}
                                     className="w-full h-full object-cover"
                                 />
                             </div>
-                            <div>
-                                <div className="flex items-center gap-3 mb-2">
-                                    <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight capitalize">
+                            <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-1.5 sm:mb-2">
+                                    <h1 className="text-2xl sm:text-4xl md:text-6xl font-black text-white tracking-tight capitalize truncate">
                                         {getLocalized(categoryInfo)}
                                     </h1>
                                     <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${
@@ -168,16 +168,16 @@ export default function CategoriesPage() {
                 </section>
 
                 {/* ── Products Grid ──────────────────────────────────────── */}
-                <div className="w-full max-w-7xl mx-auto px-4 md:px-8 py-10">
+                <div className="w-full max-w-7xl mx-auto px-3 sm:px-4 md:px-8 py-6 sm:py-10">
                     {categoryProducts.length > 0 ? (
                         <>
-                            <div className="flex items-center justify-between mb-8">
-                                <h2 className="text-2xl font-black text-primary">
+                            <div className="flex flex-wrap items-center justify-between gap-2 mb-6 sm:mb-8">
+                                <h2 className="text-xl sm:text-2xl font-black text-primary">
                                     {t.categoriesPage.productsIn} <span className="text-secondary">{getLocalized(categoryInfo)}</span>
                                 </h2>
-                                <span className="text-sm text-gray-500 font-medium">{categoryProducts.length} {t.categoriesPage.itemsFound}</span>
+                                <span className="text-xs sm:text-sm text-gray-500 font-medium">{categoryProducts.length} {t.categoriesPage.itemsFound}</span>
                             </div>
-                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
+                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-6">
                                 {categoryProducts.map((product) => (
                                     <ProductCard key={product._id} product={product} />
                                 ))}
@@ -221,7 +221,7 @@ export default function CategoriesPage() {
     return (
         <div className="min-h-screen bg-gray-50/30 pb-20">
             {/* Creative Hero Section */}
-            <section className="relative h-[400px] md:h-[500px] flex items-center justify-center overflow-hidden mb-8 bg-primary">
+            <section className="relative h-[280px] sm:h-[400px] md:h-[500px] flex items-center justify-center overflow-hidden mb-6 sm:mb-8 bg-primary">
                 <div className="absolute inset-0 z-0">
                     <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-transparent z-10" />
                     <DynamicBanner
@@ -232,15 +232,15 @@ export default function CategoriesPage() {
                     />
                 </div>
 
-                <div className="relative z-20 container mx-auto px-6 text-center md:text-left">
-                    <div className="inline-block px-4 py-1.5 bg-secondary/20 backdrop-blur-md border border-secondary/30 rounded-full text-secondary text-xs font-black uppercase tracking-[0.2em] mb-6">
+                <div className="relative z-20 container mx-auto px-4 sm:px-6 text-center md:text-left">
+                    <div className="inline-block px-3.5 sm:px-4 py-1 sm:py-1.5 bg-secondary/20 backdrop-blur-md border border-secondary/30 rounded-full text-secondary text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] mb-4 sm:mb-6">
                         {t.categoriesPage.exploreCatalog}
                     </div>
-                    <h1 className="text-5xl md:text-8xl font-black text-white tracking-tighter leading-[0.9] mb-6">
+                    <h1 className="text-3xl sm:text-5xl md:text-8xl font-black text-white tracking-tighter leading-[0.95] sm:leading-[0.9] mb-4 sm:mb-6">
                         {t.categoriesPage.shopBy} <br />
                         <span className="text-secondary italic">{t.categoriesPage.collection}</span>
                     </h1>
-                    <p className="text-white/60 text-lg md:text-xl font-medium max-w-xl leading-relaxed">
+                    <p className="text-white/60 text-sm sm:text-lg md:text-xl font-medium max-w-xl mx-auto md:mx-0 leading-relaxed">
                         {t.categoriesPage.description}
                     </p>
                 </div>
@@ -309,7 +309,7 @@ export default function CategoriesPage() {
                                     </div>
 
                                     {/* Product Grid - first 5 */}
-                                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
+                                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-6">
                                         {categoryProducts.slice(0, 5).map((product) => (
                                             <ProductCard key={product._id} product={product} />
                                         ))}

@@ -51,17 +51,17 @@ export default function OrdersManager() {
                     <div 
                         key={order._id} 
                         onClick={() => setSelectedOrderId(order._id)}
-                        className="bg-white border-2 border-gray-100 rounded-[24px] p-6 cursor-pointer hover:border-secondary transition-all hover:shadow-xl hover:shadow-secondary/10 group flex flex-col md:flex-row md:items-center justify-between gap-4"
+                        className="bg-white border-2 border-gray-100 rounded-2xl sm:rounded-[24px] p-4 sm:p-6 cursor-pointer hover:border-secondary transition-all hover:shadow-xl hover:shadow-secondary/10 group flex flex-col md:flex-row md:items-center justify-between gap-4"
                     >
-                        <div className="flex items-center gap-5">
-                            <div className="w-14 h-14 bg-gray-50 rounded-2xl flex items-center justify-center text-gray-400 group-hover:bg-secondary group-hover:text-white transition-colors">
-                                <Package size={24} />
+                        <div className="flex items-center gap-3.5 sm:gap-5 min-w-0">
+                            <div className="w-12 h-12 sm:w-14 sm:h-14 bg-gray-50 rounded-2xl flex items-center justify-center text-gray-400 group-hover:bg-secondary group-hover:text-white transition-colors shrink-0">
+                                <Package size={22} />
                             </div>
-                            <div>
+                            <div className="min-w-0">
                                 <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">
                                     {t.tracking.reference}
                                 </p>
-                                <p className="font-black text-primary text-lg font-mono">
+                                <p className="font-black text-primary text-base sm:text-lg font-mono truncate">
                                     {order.reference || `#${order._id.slice(-6).toUpperCase()}`}
                                 </p>
                                 <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">
@@ -70,10 +70,10 @@ export default function OrdersManager() {
                             </div>
                         </div>
                         
-                        <div className="flex items-center gap-6 justify-between md:justify-end">
-                            <div className="text-left md:text-right">
-                                <p className="font-black text-secondary text-lg">{formatPrice(order.totalOrderPrice || order.totalPrice || order.totalAmount || 0)}</p>
-                                <div className="mt-1 flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-3 sm:gap-6 justify-between md:justify-end">
+                            <div className="text-start md:text-end">
+                                <p className="font-black text-secondary text-base sm:text-lg">{formatPrice(order.totalOrderPrice || order.totalPrice || order.totalAmount || 0)}</p>
+                                <div className="mt-1 flex flex-wrap items-center gap-1.5 sm:gap-2">
                                     <span className={`px-2.5 py-1 text-[10px] font-black uppercase tracking-widest rounded-lg flex items-center gap-1 ${
                                         order.status === 'delivered' ? 'bg-green-100 text-green-700' :
                                         ['cancelled', 'canceled', 'rejected'].includes(order.status) ? 'bg-red-100 text-red-700' :
@@ -128,16 +128,16 @@ export default function OrdersManager() {
 
             {/* Order Details Modal Overlay */}
             {selectedOrderId && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/40 backdrop-blur-sm">
-                    <div className="bg-white rounded-[40px] w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl relative custom-scrollbar">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-primary/40 backdrop-blur-sm">
+                    <div className="bg-white rounded-3xl sm:rounded-[40px] w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl relative custom-scrollbar">
                         <button 
                             onClick={() => setSelectedOrderId(null)}
-                            className="absolute top-6 right-6 w-10 h-10 bg-gray-50 text-gray-500 rounded-full flex items-center justify-center hover:bg-red-50 hover:text-red-500 transition-colors z-10"
+                            className="absolute top-4 right-4 sm:top-6 sm:right-6 w-9 h-9 sm:w-10 sm:h-10 bg-gray-50 text-gray-500 rounded-full flex items-center justify-center hover:bg-red-50 hover:text-red-500 transition-colors z-10"
                         >
                             <X size={20} />
                         </button>
                         
-                        <div className="p-8 md:p-12">
+                        <div className="p-5 sm:p-8 md:p-12">
                             {isFetchingDetail ? (
                                 <div className="flex flex-col items-center justify-center py-20 text-gray-400">
                                     <Loader2 className="animate-spin mb-4" size={40} />

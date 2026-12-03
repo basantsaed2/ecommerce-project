@@ -139,27 +139,27 @@ export default function CartPage() {
     }
 
     return (
-        <div className="store-themed-page w-full px-4 md:px-12 py-6">
-            <div className="flex items-center justify-between mb-10">
+        <div className="store-themed-page w-full px-3 sm:px-4 md:px-12 py-5 sm:py-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-10">
                 <div>
-                    <h1 className="text-4xl font-black text-primary tracking-tight">{t.cart.title}</h1>
-                    <p className="text-gray-500 mt-1">{t.cart.subtitle} ({items.length} {items.length === 1 ? t.common.itemCount : t.common.itemsCount})</p>
+                    <h1 className="text-2xl sm:text-4xl font-black text-primary tracking-tight">{t.cart.title}</h1>
+                    <p className="text-gray-500 text-sm mt-1">{t.cart.subtitle} ({items.length} {items.length === 1 ? t.common.itemCount : t.common.itemsCount})</p>
                 </div>
                 <button
                     onClick={handleClear}
-                    className="flex items-center gap-2 text-sm font-bold text-red-500 hover:bg-red-50 px-4 py-2 rounded-xl transition-colors"
+                    className="flex items-center gap-2 text-xs sm:text-sm font-bold text-red-500 hover:bg-red-50 px-3 sm:px-4 py-2 rounded-xl transition-colors"
                 >
                     <Trash2 size={16} /> {t.cart.clearCart}
                 </button>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
                 {/* Items List */}
-                <div className="lg:col-span-2 space-y-6">
+                <div className="lg:col-span-2 space-y-4 sm:space-y-6">
                     {items.map((item: any) => (
-                        <div key={`${item.product._id}-${item.variant?._id || 'no-variant'}`} className="group flex flex-col sm:flex-row items-center gap-6 bg-white p-6 rounded-3xl border border-gray-100 hover:shadow-xl hover:shadow-gray-100/50 transition-all duration-300 relative">
+                        <div key={`${item.product._id}-${item.variant?._id || 'no-variant'}`} className="group flex flex-col sm:flex-row items-center gap-4 sm:gap-6 bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-gray-100 hover:shadow-xl hover:shadow-gray-100/50 transition-all duration-300 relative">
                             {/* Product Image */}
-                            <div className="w-32 h-32 bg-gray-50 rounded-2xl p-4 flex items-center justify-center shrink-0">
+                            <div className="w-24 h-24 sm:w-32 sm:h-32 bg-gray-50 rounded-2xl p-3 sm:p-4 flex items-center justify-center shrink-0">
                                 <img
                                     src={item.product?.image || item.product?.gallery_product?.[0] || logoUrl || undefined}
                                     alt={item.product?.name || 'Product'}
@@ -235,21 +235,21 @@ export default function CartPage() {
 
                 {/* Summary */}
                 <div className="lg:col-span-1">
-                    <div className="theme-primary-surface bg-primary rounded-[40px] p-10 sticky top-32 shadow-2xl shadow-black/30">
-                        <h2 className="text-2xl font-black mb-8 italic tracking-tighter">{t.cart.orderSummary}</h2>
+                    <div className="theme-primary-surface bg-primary rounded-3xl sm:rounded-[40px] p-5 sm:p-8 md:p-10 sticky top-24 lg:top-32 shadow-2xl shadow-black/30">
+                        <h2 className="text-xl sm:text-2xl font-black mb-6 sm:mb-8 italic tracking-tighter">{t.cart.orderSummary}</h2>
 
                         {/* Order Type Selection in Cart */}
-                        <div className="mb-8 p-1 bg-white/10 rounded-2xl flex">
+                        <div className="mb-6 sm:mb-8 p-1 bg-white/10 rounded-2xl flex">
                             <button
                                 onClick={() => dispatch(setOrderType('delivery'))}
-                                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl transition-all text-xs font-black uppercase tracking-widest ${orderType === 'delivery' ? 'bg-white text-gray-900 shadow-lg' : 'text-white/50 hover:text-white'}`}
+                                className={`flex-1 flex items-center justify-center gap-2 py-2.5 sm:py-3 rounded-xl transition-all text-xs font-black uppercase tracking-widest ${orderType === 'delivery' ? 'bg-white text-gray-900 shadow-lg' : 'text-white/50 hover:text-white'}`}
                             >
                                 <Truck size={18} />
                                 <span className="text-xs font-black uppercase tracking-widest">{t.cart.delivery}</span>
                             </button>
                             <button
                                 onClick={() => dispatch(setOrderType('pickup'))}
-                                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl transition-all text-xs font-black uppercase tracking-widest ${orderType === 'pickup' ? 'bg-white text-gray-900 shadow-lg' : 'text-white/50 hover:text-white'}`}
+                                className={`flex-1 flex items-center justify-center gap-2 py-2.5 sm:py-3 rounded-xl transition-all text-xs font-black uppercase tracking-widest ${orderType === 'pickup' ? 'bg-white text-gray-900 shadow-lg' : 'text-white/50 hover:text-white'}`}
                             >
                                 <Store size={18} />
                                 <span className="text-xs font-black uppercase tracking-widest">{t.cart.pickup}</span>
@@ -257,25 +257,25 @@ export default function CartPage() {
                         </div>
 
                         {/* Coupon Section */}
-                        <div className="mb-8">
+                        <div className="mb-6 sm:mb-8">
                             <label className="text-[10px] font-black uppercase tracking-[0.2em] text-white/40 block mb-3">{t.cart.promoCode}</label>
-                            <div className="flex gap-2">
-                                <div className="relative flex-1">
+                            <div className="flex flex-col sm:flex-row gap-2">
+                                <div className="relative flex-1 min-w-0">
                                     <Ticket className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30" size={16} />
                                     <input
                                         type="text"
                                         placeholder={t.cart.couponPlaceholder}
                                         value={couponCode}
                                         onChange={(e) => setCouponCode(e.target.value)}
-                                        className="w-full bg-white/5 border border-white/10 rounded-2xl py-3.5 pl-11 pr-4 text-sm font-bold text-white placeholder:text-white/20 focus:outline-none focus:border-white/30 transition-all"
+                                        className="w-full bg-white/5 border border-white/10 rounded-2xl py-3 sm:py-3.5 pl-11 pr-4 text-sm font-bold text-white placeholder:text-white/20 focus:outline-none focus:border-white/30 transition-all"
                                     />
                                 </div>
                                 <button
                                     onClick={handleApplyCoupon}
                                     disabled={isApplyingCoupon || !couponCode}
-                                    className="bg-white text-gray-900 px-6 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-gray-100 transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none shrink-0"
+                                    className="bg-white text-gray-900 px-5 sm:px-6 py-3 sm:py-0 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-gray-100 transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none shrink-0"
                                 >
-                                    {isApplyingCoupon ? <Loader2 size={16} className="animate-spin" /> : t.cart.applyCoupon}
+                                    {isApplyingCoupon ? <Loader2 size={16} className="animate-spin mx-auto" /> : t.cart.applyCoupon}
                                 </button>
                             </div>
                         </div>
@@ -325,9 +325,9 @@ export default function CartPage() {
                                 </div>
                             )}
 
-                            <div className="pt-6 border-t border-white/10 flex justify-between items-center">
-                                <span className="text-xl font-black italic">{t.cart.total}</span>
-                                <span className="text-3xl font-black tracking-tight">{formatPrice(finalTotal)}</span>
+                            <div className="pt-6 border-t border-white/10 flex justify-between items-center gap-2">
+                                <span className="text-lg sm:text-xl font-black italic">{t.cart.total}</span>
+                                <span className="text-2xl sm:text-3xl font-black tracking-tight">{formatPrice(finalTotal)}</span>
                             </div>
                         </div>
 

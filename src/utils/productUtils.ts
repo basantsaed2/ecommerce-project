@@ -28,6 +28,63 @@ interface StockVariant {
   selectedVariations?: Array<{ optionId?: string }>;
 }
 
+export function hasProductPurchasableStock(product?: StockProduct | null): boolean {
+  if (!product) return false;
+
+  const productQuantity = typeof product.quantity === "number" && Number.isFinite(product.quantity)
+    ? Math.max(0, product.quantity)
+    : 0;
+  const variations = product.variations || [];
+  const skus = product.skus || [];
+
+  if (variations.length > 0) {
+    const hasOptionQuantities = variations.some((variation) =>
+      (variation.options || []).some((option) => typeof option.quantity === "number" && Number.isFinite(option.quantity))
+    );
+
+    if (skus.length > 0) {
+      const inStockSkus = skus.filter((sku) => (sku.quantity ?? 0) > 0);
+      if (inStockSkus.length === 0) return false;
+
+      if (hasOptionQuantities) {
+        const optionQtyMap = new Map<string, number>();
+        variations.forEach((variation) =>
+          (variation.options || []).forEach((option) => {
+            if (typeof option.quantity === "number" && Number.isFinite(option.quantity)) {
+              optionQtyMap.set(option._id, option.quantity);
+            }
+          })
+        );
+        return inStockSkus.some((sku) =>
+          sku.option_ids.every((id) => !optionQtyMap.has(id) || (optionQtyMap.get(id) ?? 0) > 0)
+        );
+      }
+
+      return true;
+    }
+
+    if (hasOptionQuantities) {
+      return variations.every((variation) => {
+        const options = variation.options || [];
+        if (options.length === 0) return productQuantity > 0;
+        return options.some((option) =>
+          typeof option.quantity === "number" && Number.isFinite(option.quantity)
+            ? option.quantity > 0
+            : productQuantity > 0
+        );
+      });
+    }
+
+    return productQuantity > 0;
+  }
+
+  if (skus.length > 0) {
+    return skus.some((sku) => (sku.quantity ?? 0) > 0) || productQuantity > 0;
+  }
+
+  return productQuantity > 0;
+}
+
 export function getProductAvailableStock(
   product: StockProduct | null | undefined,
   variant?: StockVariant | null,
@@ -64,6 +121,10 @@ export function getProductAvailableStock(
         ...(productQuantity !== undefined && productQuantity > 0 ? [productQuantity] : []),
       );
     }
+  }
+
+  if (product?.variations && product.variations.length > 0 && !hasProductPurchasableStock(product)) {
+    return 0;
   }
 
   if (productQuantity !== undefined && productQuantity > 0) {

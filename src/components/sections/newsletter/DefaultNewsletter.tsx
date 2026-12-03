@@ -30,9 +30,9 @@ export default function DefaultNewsletter({
     };
 
     return (
-        <section className="w-full py-10">
+        <section className="w-full px-3 sm:px-4 py-8 sm:py-10">
             <div
-                className="rounded-[2.5rem] p-8 sm:p-12 md:p-14 text-white shadow-2xl relative overflow-hidden text-center max-w-5xl mx-auto"
+                className="rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-12 md:p-14 text-white shadow-2xl relative overflow-hidden text-center max-w-5xl mx-auto"
                 style={{
                     background: 'linear-gradient(120deg, color-mix(in srgb, var(--color-primary) 82%, #000000), color-mix(in srgb, var(--color-secondary) 68%, #000000))',
                 }}

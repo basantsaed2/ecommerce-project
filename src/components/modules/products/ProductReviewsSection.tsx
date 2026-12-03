@@ -85,10 +85,10 @@ export default function ProductReviewsSection() {
     };
 
     return (
-        <section className="bg-white border border-gray-100 rounded-[28px] p-6 sm:p-8 shadow-sm mt-8">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b border-gray-100 gap-4">
+        <section className="bg-white border border-gray-100 rounded-2xl sm:rounded-[28px] p-4 sm:p-8 shadow-sm mt-6 sm:mt-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 sm:pb-6 border-b border-gray-100 gap-4">
                 <div>
-                    <h3 className="text-2xl font-black text-primary tracking-tight">
+                    <h3 className="text-xl sm:text-2xl font-black text-primary tracking-tight">
                         {t.sections.reviewsTitle}
                     </h3>
                     <p className="text-xs text-gray-400 font-medium mt-0.5">
@@ -218,9 +218,9 @@ export default function ProductReviewsSection() {
             {/* Reviews List */}
             <div className="divide-y divide-gray-100 mt-6">
                 {reviews.map((rev) => (
-                    <div key={rev.id} className="py-6 space-y-2">
-                        <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2">
+                    <div key={rev.id} className="py-5 sm:py-6 space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
                                 <span className="font-black text-sm text-[var(--color-text)]">{rev.author}</span>
                                 {rev.verified && (
                                     <span className="flex items-center gap-1 text-[11px] text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-full">

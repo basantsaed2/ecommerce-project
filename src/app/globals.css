@@ -10,6 +10,12 @@
 }
 
 @layer base {
+    html,
+    body {
+        overflow-x: clip;
+        max-width: 100%;
+    }
+
     body {
         background-color: var(--color-background, #f9fafb);
         color: var(--color-text, #111827);

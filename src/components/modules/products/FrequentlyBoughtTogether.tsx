@@ -78,17 +78,17 @@ export default function FrequentlyBoughtTogether({ currentProduct }: FrequentlyB
     };
 
     return (
-        <section className="bg-white border border-gray-100 rounded-[28px] p-6 shadow-sm mt-8">
-            <div className="flex items-center gap-2 mb-6">
+        <section className="bg-white border border-gray-100 rounded-2xl sm:rounded-[28px] p-4 sm:p-6 shadow-sm mt-6 sm:mt-8">
+            <div className="flex items-center gap-2 mb-5 sm:mb-6">
                 <Sparkles size={20} className="text-secondary" />
                 <h3 className="text-lg sm:text-xl font-black text-primary">
                     {t.sections.frequentlyBought}
                 </h3>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
                 {/* Images row with + signs */}
-                <div className="lg:col-span-8 flex flex-wrap items-center gap-3 sm:gap-4">
+                <div className="lg:col-span-8 flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-4">
                     {allBundleCandidates.map((item, idx) => {
                         const isSelected = selectedIds.includes(item._id);
                         const isMain = item._id === currentProduct._id;
@@ -96,14 +96,14 @@ export default function FrequentlyBoughtTogether({ currentProduct }: FrequentlyB
                         return (
                             <React.Fragment key={`${item._id}-${idx}`}>
                                 {idx > 0 && (
-                                    <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 font-bold shrink-0">
-                                        <Plus size={16} />
+                                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 font-bold shrink-0">
+                                        <Plus size={14} className="sm:w-4 sm:h-4" />
                                     </div>
                                 )}
 
                                 <div
                                     onClick={() => toggleItem(item._id)}
-                                    className={`relative rounded-2xl border-2 p-2 transition-all cursor-pointer flex flex-col items-center gap-2 w-28 sm:w-32 bg-white ${
+                                    className={`relative rounded-2xl border-2 p-2 transition-all cursor-pointer flex flex-col items-center gap-2 w-24 sm:w-32 bg-white ${
                                         isSelected ? 'border-secondary shadow-md' : 'border-gray-200 opacity-50'
                                     }`}
                                 >

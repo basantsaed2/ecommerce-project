@@ -348,7 +348,7 @@ export default function MarwanTemplate({
 
         {/* ── Section 1: Hero Banner ── */}
         {showHero && (
-          <section className="relative min-h-[82vh] flex items-center overflow-hidden" style={{ background: 'var(--mw-secondary)' }}>
+          <section className="relative min-h-[60vh] md:min-h-[82vh] flex items-center overflow-hidden" style={{ background: 'var(--mw-secondary)' }}>
             {heroImages[0] && (
               <div className="absolute inset-0 z-0">
                 <img
@@ -360,17 +360,17 @@ export default function MarwanTemplate({
               </div>
             )}
 
-            <div className="absolute top-[8%] left-[4%] w-[600px] h-[600px] z-[1] pointer-events-none rounded-full [animation:mwGlow_4s_ease-in-out_infinite_alternate]" style={{ background: 'radial-gradient(circle, color-mix(in srgb, var(--mw-primary) 22%, transparent) 0%, transparent 70%)' }} />
+            <div className="absolute top-[8%] left-[4%] w-[280px] h-[280px] sm:w-[450px] sm:h-[450px] md:w-[600px] md:h-[600px] z-[1] pointer-events-none rounded-full [animation:mwGlow_4s_ease-in-out_infinite_alternate]" style={{ background: 'radial-gradient(circle, color-mix(in srgb, var(--mw-primary) 22%, transparent) 0%, transparent 70%)' }} />
 
-            <div className="relative z-[2] w-full max-w-[1240px] mx-auto px-5 py-12">
-              <div className={`grid gap-8 items-center ${displayLogo ? 'md:grid-cols-[1.1fr_0.9fr]' : 'grid-cols-1'}`}>
+            <div className="relative z-[2] w-full max-w-[1240px] mx-auto px-4 sm:px-5 py-8 sm:py-12">
+              <div className={`grid gap-6 sm:gap-8 items-center ${displayLogo ? 'md:grid-cols-[1.1fr_0.9fr]' : 'grid-cols-1'}`}>
                 <div data-reveal className={`${REVEAL_BASE} ${REVEAL_SHOWN}`}>
-                  <div className="inline-flex items-center gap-2 text-[11px] font-extrabold tracking-[0.2em] uppercase mb-4" style={{ color: 'var(--mw-text-muted)' }}>
+                  <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-extrabold tracking-[0.2em] uppercase mb-3 sm:mb-4" style={{ color: 'var(--mw-text-muted)' }}>
                     <span className="w-6 h-0.5" style={{ background: 'var(--mw-primary)' }} />
                     {t?.home?.welcomeTo || 'Welcome to'} {displayStoreName}
                   </div>
 
-                  <h1 className="text-[2.6rem] md:text-[3.8rem] lg:text-[4.8rem] font-black leading-[1.0] uppercase tracking-tight mb-5" style={{ color: 'var(--mw-text)' }}>
+                  <h1 className="text-3xl sm:text-[2.6rem] md:text-[3.8rem] lg:text-[4.8rem] font-black leading-[1.08] md:leading-[1.0] uppercase tracking-tight mb-4 sm:mb-5" style={{ color: 'var(--mw-text)' }}>
                     {heroBannerTitle ? (
                       <>
                         {t.home.heroTitlePart1}{' '}
@@ -390,34 +390,34 @@ export default function MarwanTemplate({
                     )}
                   </h1>
 
-                  <p className="max-w-[480px] text-base leading-[1.8] mb-8" style={{ color: 'var(--mw-text-muted)' }}>
+                  <p className="max-w-[480px] text-sm sm:text-base leading-[1.7] sm:leading-[1.8] mb-6 sm:mb-8" style={{ color: 'var(--mw-text-muted)' }}>
                     {heroBannerDescription || getLocalized(footerData, 'bio') || t.home.heroSubtitle}
                   </p>
 
-                  <div className="flex flex-wrap gap-4 mb-10">
-                    <Link href={showFeaturedProducts ? '#featured-products' : '#all-products'} className="inline-flex items-center gap-2 px-7 py-4 rounded-full font-extrabold text-[13px] uppercase tracking-wider transition-transform hover:-translate-y-0.5 shadow-xl" style={{ background: 'var(--mw-primary)', color: 'var(--mw-secondary)', boxShadow: '0 16px 36px color-mix(in srgb, var(--mw-primary) 40%, transparent)' }}>
+                  <div className="flex flex-wrap gap-3 sm:gap-4 mb-8 sm:mb-10">
+                    <Link href={showFeaturedProducts ? '#featured-products' : '#all-products'} className="inline-flex items-center gap-2 px-5 sm:px-7 py-3 sm:py-4 rounded-full font-extrabold text-xs sm:text-[13px] uppercase tracking-wider transition-transform hover:-translate-y-0.5 shadow-xl" style={{ background: 'var(--mw-primary)', color: 'var(--mw-secondary)', boxShadow: '0 16px 36px color-mix(in srgb, var(--mw-primary) 40%, transparent)' }}>
                       {t?.home?.shopNow || 'Shop Products'} <ArrowRight size={17} className={isRtl ? 'rotate-180' : ''} />
                     </Link>
                     {categories.length > 0 && (
-                      <Link href="#categories" className="inline-flex items-center gap-2 px-7 py-4 rounded-full font-extrabold text-[13px] uppercase tracking-wider border transition-transform hover:-translate-y-0.5 backdrop-blur-sm" style={{ color: 'var(--mw-text)', borderColor: 'var(--mw-text)', background: 'color-mix(in srgb, var(--mw-bg) 20%, transparent)' }}>
+                      <Link href="#categories" className="inline-flex items-center gap-2 px-5 sm:px-7 py-3 sm:py-4 rounded-full font-extrabold text-xs sm:text-[13px] uppercase tracking-wider border transition-transform hover:-translate-y-0.5 backdrop-blur-sm" style={{ color: 'var(--mw-text)', borderColor: 'var(--mw-text)', background: 'color-mix(in srgb, var(--mw-bg) 20%, transparent)' }}>
                         {t?.home?.browseCategories || 'Explore Categories'}
                       </Link>
                     )}
                   </div>
 
-                  <div className="flex gap-8 pt-6 border-t" style={{ borderColor: 'var(--mw-border)' }}>
+                  <div className="flex flex-wrap gap-5 sm:gap-8 pt-5 sm:pt-6 border-t" style={{ borderColor: 'var(--mw-border)' }}>
                     <div>
-                      <b className="block text-3xl font-black" style={{ color: 'var(--mw-text)' }}>{categories.length || '—'}</b>
-                      <span className="block mt-1 text-[11px] font-semibold tracking-wider uppercase" style={{ color: 'var(--mw-text-muted)' }}>{t?.sections?.categoryCountLabel || 'Categories'}</span>
+                      <b className="block text-2xl sm:text-3xl font-black" style={{ color: 'var(--mw-text)' }}>{categories.length || '—'}</b>
+                      <span className="block mt-1 text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase" style={{ color: 'var(--mw-text-muted)' }}>{t?.sections?.categoryCountLabel || 'Categories'}</span>
                     </div>
                     <div>
-                      <b className="block text-3xl font-black" style={{ color: 'var(--mw-text)' }}>{allProductsList.length || '—'}</b>
-                      <span className="block mt-1 text-[11px] font-semibold tracking-wider uppercase" style={{ color: 'var(--mw-text-muted)' }}>{t?.sections?.productCountLabel || 'Products'}</span>
+                      <b className="block text-2xl sm:text-3xl font-black" style={{ color: 'var(--mw-text)' }}>{allProductsList.length || '—'}</b>
+                      <span className="block mt-1 text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase" style={{ color: 'var(--mw-text-muted)' }}>{t?.sections?.productCountLabel || 'Products'}</span>
                     </div>
                     {brands.length > 0 && (
                       <div>
-                        <b className="block text-3xl font-black" style={{ color: 'var(--mw-text)' }}>{brands.length}</b>
-                        <span className="block mt-1 text-[11px] font-semibold tracking-wider uppercase" style={{ color: 'var(--mw-text-muted)' }}>{t.nav.brands}</span>
+                        <b className="block text-2xl sm:text-3xl font-black" style={{ color: 'var(--mw-text)' }}>{brands.length}</b>
+                        <span className="block mt-1 text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase" style={{ color: 'var(--mw-text-muted)' }}>{t.nav.brands}</span>
                       </div>
                     )}
                   </div>
@@ -425,7 +425,7 @@ export default function MarwanTemplate({
 
                 {displayLogo && (
                   <div data-reveal className={`${REVEAL_BASE} ${REVEAL_SHOWN} flex items-center justify-center md:justify-end order-first md:order-last`} aria-hidden="true">
-                    <img src={displayLogo} alt={displayStoreName || 'Logo'} className="w-[60%] md:w-[85%] max-w-[360px] h-auto object-contain [animation:mwFloat_5s_ease-in-out_infinite]" style={{ filter: 'drop-shadow(0 20px 40px rgba(0,0,0,.6))' }} />
+                    <img src={displayLogo} alt={displayStoreName || 'Logo'} className="w-[45%] sm:w-[60%] md:w-[85%] max-w-[240px] md:max-w-[360px] h-auto object-contain [animation:mwFloat_5s_ease-in-out_infinite]" style={{ filter: 'drop-shadow(0 20px 40px rgba(0,0,0,.6))' }} />
                   </div>
                 )}
               </div>
@@ -434,7 +434,7 @@ export default function MarwanTemplate({
         )}
 
         {extraSections.length > 0 && (
-          <div className="w-full max-w-[1240px] mx-auto px-5 py-8 md:py-12">
+          <div className="w-full max-w-[1240px] mx-auto px-3 sm:px-5 py-6 md:py-12">
             <DynamicSectionRenderer
               sections={extraSections}
               searchQuery={searchQuery}
@@ -452,8 +452,8 @@ export default function MarwanTemplate({
             { v: brands.length > 0 ? `${brands.length} ${t.nav.brands}` : t.sections.authenticBrands, l: t.sections.verifiedQuality },
             { v: t.sections.fourteenDays, l: t.home.easyReturns },
           ].map((s, i) => (
-            <div key={s.l} className={`text-center py-6 px-4 border-black/10 hover:bg-black/5 transition-colors ${i < 3 ? 'border-r' : ''}`}>
-              <b className="block text-2xl md:text-3xl font-black">{s.v}</b>
+            <div key={s.l} className={`text-center py-4 sm:py-6 px-3 sm:px-4 border-black/10 hover:bg-black/5 transition-colors ${i < 2 ? 'border-b md:border-b-0' : ''} ${i % 2 === 0 ? 'border-e' : ''} ${i < 3 ? 'md:border-e' : ''}`}>
+              <b className="block text-xl sm:text-2xl md:text-3xl font-black">{s.v}</b>
               <small className="block mt-0.5 text-[10px] md:text-[11px] font-bold tracking-wider uppercase opacity-85">{s.l}</small>
             </div>
           ))}
@@ -461,22 +461,22 @@ export default function MarwanTemplate({
 
         {/* ── Section 2: Categories (Modified to show 4 categories & Show More button) ── */}
         {showCategories && categories.length > 0 && (
-          <section className="py-12 md:py-16 max-w-[1240px] mx-auto px-5" id="categories">
-            <div data-reveal className={`${REVEAL_BASE} ${REVEAL_SHOWN} flex flex-wrap items-end justify-between gap-4 mb-8`}>
+          <section className="py-10 md:py-16 max-w-[1240px] mx-auto px-4 sm:px-5" id="categories">
+            <div data-reveal className={`${REVEAL_BASE} ${REVEAL_SHOWN} flex flex-wrap items-end justify-between gap-4 mb-6 sm:mb-8`}>
               <div>
                 <div className="inline-flex items-center gap-2 text-[11px] font-extrabold tracking-[0.18em] uppercase mb-2" style={{ color: 'var(--mw-text-muted)' }}>
                   <span className="w-[22px] h-0.5" style={{ background: 'var(--mw-primary)' }} /> {t?.sections?.curatedCollections || 'Store Collections'}
                 </div>
-                        <h2 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--mw-text)' }}>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--mw-text)' }}>
                   {t?.sections?.shopBy || 'Shop by'} <span style={{ color: 'var(--mw-text-muted)' }}>{t?.nav?.categories || 'category'}</span>
                 </h2>
               </div>
-              <Link href="/categories" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border text-[11px] font-extrabold uppercase tracking-wider hover:border-black transition-colors" style={{ borderColor: 'var(--mw-border)' }}>
+              <Link href="/categories" className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border text-[11px] font-extrabold uppercase tracking-wider hover:border-black transition-colors" style={{ borderColor: 'var(--mw-border)' }}>
                 {t?.common?.viewAll || 'View all'} ({categories.length}) <ArrowRight size={14} />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
               {categories.slice(0, showAllCategories ? categories.length : 4).map((category, i) => (
                 <Link
                   key={category._id}
@@ -485,7 +485,7 @@ export default function MarwanTemplate({
                   style={{ transitionDelay: `${(i % 4) * 80}ms`, borderColor: 'var(--mw-border)', background: 'var(--mw-surface)' }}
                   className={`${REVEAL_BASE} ${REVEAL_SHOWN} group relative rounded-2xl overflow-hidden border hover:-translate-y-1.5 transition-all duration-300 shadow-sm hover:shadow-xl`}
                 >
-                  <div className="relative h-[220px] overflow-hidden bg-gray-100">
+                  <div className="relative h-[160px] sm:h-[220px] overflow-hidden bg-gray-100">
                     {category.image ? (
                       <img src={category.image} alt={getLocalized ? getLocalized(category, 'name') : category.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
                     ) : (
@@ -526,8 +526,8 @@ export default function MarwanTemplate({
 
         {/* ── Section 3: Promotional Spotlight ── */}
         {(secondaryBanner || featuredCategoryBanner) && (
-          <section className="py-6 max-w-[1240px] mx-auto px-5">
-            <div className="relative rounded-[2rem] overflow-hidden shadow-2xl p-8 md:p-12 text-white border" style={{ borderColor: 'var(--mw-border)', background: 'linear-gradient(135deg, color-mix(in srgb, var(--mw-secondary) 95%, black), color-mix(in srgb, var(--mw-secondary) 85%, var(--mw-primary)))' }}>
+          <section className="py-6 max-w-[1240px] mx-auto px-4 sm:px-5">
+            <div className="relative rounded-3xl md:rounded-[2rem] overflow-hidden shadow-2xl p-6 sm:p-8 md:p-12 text-white border" style={{ borderColor: 'var(--mw-border)', background: 'linear-gradient(135deg, color-mix(in srgb, var(--mw-secondary) 95%, black), color-mix(in srgb, var(--mw-secondary) 85%, var(--mw-primary)))' }}>
               {(secondaryBanner?.images?.[0] || featuredCategoryBanner?.banner) && (
                 <div className="absolute inset-0 z-0">
                   <img src={secondaryBanner?.images?.[0] || featuredCategoryBanner?.banner} alt={secondaryBanner ? getLocalized(secondaryBanner, 'title') : getLocalized(featuredCategoryBanner)} className="w-full h-full object-cover brightness-[.35]" />
@@ -538,7 +538,7 @@ export default function MarwanTemplate({
                 <span className="text-[11px] font-black uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 mb-4" style={{ background: 'var(--mw-primary)', color: 'var(--mw-secondary)' }}>
                   <Sparkles size={14} /> {t.sections.officialSpotlightDeal}
                 </span>
-                <h3 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-4">
+                <h3 className="text-2xl sm:text-3xl md:text-5xl font-black uppercase tracking-tight mb-4">
                   {(secondaryBanner?.title && getLocalized(secondaryBanner, 'title')) || getLocalized(featuredCategoryBanner)}
                 </h3>
                 <p className="text-sm md:text-base text-gray-200 leading-relaxed mb-6 font-medium">
@@ -561,22 +561,22 @@ export default function MarwanTemplate({
 
         {/* ── Section 4: Featured Products ── */}
         {showFeaturedProducts && featuredProducts.length > 0 && (
-          <section className="py-12 md:py-16 max-w-[1240px] mx-auto px-5" id="featured-products">
-            <div data-reveal className={`${REVEAL_BASE} ${REVEAL_SHOWN} flex flex-wrap items-end justify-between gap-4 mb-8`}>
+          <section className="py-10 md:py-16 max-w-[1240px] mx-auto px-4 sm:px-5" id="featured-products">
+            <div data-reveal className={`${REVEAL_BASE} ${REVEAL_SHOWN} flex flex-wrap items-end justify-between gap-4 mb-6 sm:mb-8`}>
               <div>
                 <div className="inline-flex items-center gap-2 text-[11px] font-extrabold tracking-[0.18em] uppercase mb-2" style={{ color: 'var(--mw-text-muted)' }}>
                   <span className="w-[22px] h-0.5" style={{ background: 'var(--mw-primary)' }} /> {t?.sections?.bestPicks || 'Handpicked Selection'}
                 </div>
-                                        <h2 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--mw-text)' }}>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--mw-text)' }}>
                   {t?.sections?.featuredLabel || 'Featured'} <span style={{ color: 'var(--mw-text-muted)' }}>{t?.nav?.products || 'products'}</span>
                 </h2>
               </div>
-              <Link href="/product" className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border text-[11px] font-extrabold uppercase tracking-wider hover:border-black transition-colors" style={{ borderColor: 'var(--mw-border)' }}>
+              <Link href="/product" className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border text-[11px] font-extrabold uppercase tracking-wider hover:border-black transition-colors" style={{ borderColor: 'var(--mw-border)' }}>
                 {t.sections.allProducts} <ArrowRight size={14} />
               </Link>
             </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
                 {featuredProducts.map((product, i) => (
                   <div
                     key={product._id}
@@ -593,14 +593,14 @@ export default function MarwanTemplate({
 
         {/* ── Section 5: All Products with Category Tabs ── */}
         {showProducts && allProductsList.length > 0 && (
-          <section className="py-12 md:py-16 max-w-[1240px] mx-auto px-5" id="all-products">
-            <div data-reveal className={`${REVEAL_BASE} ${REVEAL_SHOWN} mb-8`}>
+          <section className="py-10 md:py-16 max-w-[1240px] mx-auto px-4 sm:px-5" id="all-products">
+            <div data-reveal className={`${REVEAL_BASE} ${REVEAL_SHOWN} mb-6 sm:mb-8`}>
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
                 <div>
                   <div className="inline-flex items-center gap-2 text-[11px] font-extrabold tracking-[0.18em] uppercase mb-2" style={{ color: 'var(--mw-text-muted)' }}>
                     <span className="w-[22px] h-0.5" style={{ background: 'var(--mw-primary)' }} /> {t.sections.allProducts}
                   </div>
-                                          <h2 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--mw-text)' }}>
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--mw-text)' }}>
                     {t.sections.exploreCatalogLabel} <span style={{ color: 'var(--mw-text-muted)' }}>{t.sections.allProducts}</span>
                   </h2>
                 </div>
@@ -611,7 +611,7 @@ export default function MarwanTemplate({
                       setSelectedCategoryTab('all');
                       setShowAllProducts(false);
                     }}
-                    className={`px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all ${selectedCategoryTab === 'all' ? 'shadow-md scale-105' : 'border hover:opacity-80'}`}
+                    className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all ${selectedCategoryTab === 'all' ? 'shadow-md scale-105' : 'border hover:opacity-80'}`}
                     style={selectedCategoryTab === 'all' ? { background: 'var(--mw-primary)', color: 'var(--mw-secondary)' } : { color: 'var(--mw-text-muted)', borderColor: 'var(--mw-border)' }}
                   >
                     {t.common.all} ({allProductsList.length})
@@ -623,7 +623,7 @@ export default function MarwanTemplate({
                         setSelectedCategoryTab(cat._id);
                         setShowAllProducts(false);
                       }}
-                      className={`px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all ${selectedCategoryTab === cat._id ? 'shadow-md scale-105' : 'border hover:opacity-80'}`}
+                      className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all ${selectedCategoryTab === cat._id ? 'shadow-md scale-105' : 'border hover:opacity-80'}`}
                       style={selectedCategoryTab === cat._id ? { background: 'var(--mw-primary)', color: 'var(--mw-secondary)' } : { color: 'var(--mw-text-muted)', borderColor: 'var(--mw-border)' }}
                     >
                       {getLocalized(cat)}
@@ -632,7 +632,7 @@ export default function MarwanTemplate({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
                 {tabFilteredProducts.slice(0, showAllProducts ? tabFilteredProducts.length : 4).map((product, i) => (
                   <div
                     key={`all-p-${product._id}-${i}`}
@@ -716,9 +716,9 @@ export default function MarwanTemplate({
 
         {/* ── Section 8: Contact ── */}
         {hasContactInfo && (
-          <section className="py-12 md:py-16 border-t" style={{ background: 'var(--mw-surface)', borderColor: 'var(--mw-border)' }} id="store-connect">
-            <div className="max-w-[1240px] mx-auto px-5">
-              <div className="rounded-[2.5rem] p-8 md:p-12 border shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" style={{ borderColor: 'var(--mw-border)', background: 'var(--mw-bg)' }}>
+          <section className="py-10 md:py-16 border-t" style={{ background: 'var(--mw-surface)', borderColor: 'var(--mw-border)' }} id="store-connect">
+            <div className="max-w-[1240px] mx-auto px-4 sm:px-5">
+              <div className="rounded-3xl md:rounded-[2.5rem] p-5 sm:p-8 md:p-12 border shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center" style={{ borderColor: 'var(--mw-border)', background: 'var(--mw-bg)' }}>
                 <div className="lg:col-span-7 flex flex-col gap-4">
                   <span className="text-[11px] font-black uppercase tracking-[0.2em] flex items-center gap-1.5" style={{ color: 'var(--mw-text-muted)' }}>
                     <CheckCircle2 size={16} /> {t.sections.supportLabel}
@@ -727,22 +727,22 @@ export default function MarwanTemplate({
                   <p className="text-sm leading-relaxed max-w-xl" style={{ color: 'var(--mw-text-muted)' }}>
                     {t.sections.contactSupportDescription}
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-2">
                     {ecomData.phone && (
-                      <div className="flex items-center gap-3 p-3.5 rounded-2xl border" style={{ background: 'var(--mw-surface-2)', borderColor: 'var(--mw-border)' }}>
-                        <Phone size={18} style={{ color: 'var(--mw-primary)' }} />
-                        <div>
+                      <div className="flex items-center gap-3 p-3.5 rounded-2xl border min-w-0" style={{ background: 'var(--mw-surface-2)', borderColor: 'var(--mw-border)' }}>
+                        <Phone size={18} className="shrink-0" style={{ color: 'var(--mw-primary)' }} />
+                        <div className="min-w-0">
                           <span className="text-[10px] font-bold uppercase block" style={{ color: 'var(--mw-text-muted)' }}>{t.sections.phoneHotline}</span>
-                          <a href={`tel:${ecomData.phone}`} className="text-sm font-black hover:underline" style={{ color: 'var(--mw-text)' }}>{ecomData.phone}</a>
+                          <a href={`tel:${ecomData.phone}`} className="text-sm font-black hover:underline break-all" style={{ color: 'var(--mw-text)' }}>{ecomData.phone}</a>
                         </div>
                       </div>
                     )}
                     {ecomData.email && (
-                      <div className="flex items-center gap-3 p-3.5 rounded-2xl border" style={{ background: 'var(--mw-surface-2)', borderColor: 'var(--mw-border)' }}>
-                        <Mail size={18} style={{ color: 'var(--mw-primary)' }} />
-                        <div>
+                      <div className="flex items-center gap-3 p-3.5 rounded-2xl border min-w-0" style={{ background: 'var(--mw-surface-2)', borderColor: 'var(--mw-border)' }}>
+                        <Mail size={18} className="shrink-0" style={{ color: 'var(--mw-primary)' }} />
+                        <div className="min-w-0">
                           <span className="text-[10px] font-bold uppercase block" style={{ color: 'var(--mw-text-muted)' }}>{t.sections.supportEmail}</span>
-                          <a href={`mailto:${ecomData.email}`} className="text-sm font-black hover:underline" style={{ color: 'var(--mw-text)' }}>{ecomData.email}</a>
+                          <a href={`mailto:${ecomData.email}`} className="text-sm font-black hover:underline break-all" style={{ color: 'var(--mw-text)' }}>{ecomData.email}</a>
                         </div>
                       </div>
                     )}

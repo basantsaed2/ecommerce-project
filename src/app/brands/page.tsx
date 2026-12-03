@@ -70,7 +70,7 @@ export default function BrandsPage() {
     return (
         <div className="min-h-screen bg-white pb-20">
             {/* Elite Brand Hub Hero */}
-            <section className="relative h-[450px] md:h-[550px] flex items-center overflow-hidden mb-8 bg-black">
+            <section className="relative h-[280px] sm:h-[400px] md:h-[550px] flex items-center overflow-hidden mb-6 sm:mb-8 bg-black">
                 <div className="absolute inset-0 z-0">
                     <DynamicBanner
                         pageName="brand"
@@ -81,16 +81,16 @@ export default function BrandsPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                 </div>
 
-                <div className="relative z-20 container mx-auto px-6">
+                <div className="relative z-20 container mx-auto px-4 sm:px-6">
                     <div className="max-w-4xl">
-                        <div className="flex items-center gap-4 mb-8 animate-in slide-in-from-left-4 duration-700">
-                            <span className="w-12 h-px bg-secondary" />
-                            <span className="text-secondary text-sm font-black uppercase tracking-[0.4em]">{t.brandPage.selection}</span>
+                        <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-8 animate-in slide-in-from-left-4 duration-700">
+                            <span className="w-8 sm:w-12 h-px bg-secondary" />
+                            <span className="text-secondary text-xs sm:text-sm font-black uppercase tracking-[0.25em] sm:tracking-[0.4em]">{t.brandPage.selection}</span>
                         </div>
-                        <h1 className="text-6xl md:text-9xl font-black text-white tracking-tighter leading-[0.85] mb-8 animate-in slide-in-from-left-6 duration-1000">
+                        <h1 className="text-4xl sm:text-6xl md:text-9xl font-black text-white tracking-tighter leading-[0.9] sm:leading-[0.85] mb-4 sm:mb-8 animate-in slide-in-from-left-6 duration-1000">
                             <span className="text-secondary">{t.brandPage.heading}</span>
                         </h1>
-                        <p className="text-gray-400 text-lg md:text-2xl font-medium max-w-2xl leading-relaxed animate-in slide-in-from-left-8 duration-1000 delay-200">
+                        <p className="text-gray-400 text-sm sm:text-lg md:text-2xl font-medium max-w-2xl leading-relaxed animate-in slide-in-from-left-8 duration-1000 delay-200">
                             {t.brandPage.description}
                         </p>
                     </div>
@@ -118,10 +118,10 @@ export default function BrandsPage() {
                         return (
                             <div key={brand._id} id={brand._id} className="scroll-mt-32 group">
                                 {/* Premium Brand Showcase Header */}
-                                <div className="flex flex-col md:flex-row items-center gap-10 mb-12 relative">
-                                    <div className="absolute -left-20 top-1/2 -translate-y-1/2 w-40 h-40 bg-secondary/5 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                                <div className="flex flex-col md:flex-row items-center gap-6 sm:gap-10 mb-8 sm:mb-12 relative">
+                                    <div className="hidden md:block absolute -left-20 top-1/2 -translate-y-1/2 w-40 h-40 bg-secondary/5 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
 
-                                    <div className="relative w-32 h-32 md:w-44 md:h-28 bg-white overflow-hidden shrink-0 flex items-center justify-center rounded-[32px] p-6 shadow-xl shadow-gray-100 border border-gray-50 transform group-hover:scale-105 transition-all duration-500">
+                                    <div className="relative w-24 h-24 sm:w-32 sm:h-32 md:w-44 md:h-28 bg-white overflow-hidden shrink-0 flex items-center justify-center rounded-2xl sm:rounded-[32px] p-4 sm:p-6 shadow-xl shadow-gray-100 border border-gray-50 transform group-hover:scale-105 transition-all duration-500">
                                         <img
                                             src={brand.logo}
                                             alt={getLocalized(brand)}
@@ -135,16 +135,16 @@ export default function BrandsPage() {
                                     </div>
 
                                     <div className={`text-center ${isRtl ? 'md:text-right' : 'md:text-left'} flex-1`}>
-                                        <div className="flex flex-col md:flex-row md:items-end gap-3 mb-4">
-                                            <h2 className="text-4xl md:text-5xl font-black text-primary tracking-tighter capitalize leading-none">
+                                        <div className="flex flex-col md:flex-row md:items-end gap-2 sm:gap-3 mb-3 sm:mb-4">
+                                            <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-primary tracking-tighter capitalize leading-none">
                                                 {getLocalized(brand)}
                                             </h2>
-                                            <div className="flex items-center justify-center md:justify-start gap-1 py-1 px-3 bg-secondary/10 rounded-full">
+                                            <div className="flex items-center justify-center md:justify-start gap-1 py-1 px-3 bg-secondary/10 rounded-full w-fit mx-auto md:mx-0">
                                                 <Award size={12} className="text-secondary" />
                                                 <span className="text-secondary text-[10px] font-black uppercase tracking-widest">{t.brandPage.verified}</span>
                                             </div>
                                         </div>
-                                        <p className="text-gray-400 font-bold uppercase tracking-[0.2em] text-xs flex items-center justify-center md:justify-start gap-3">
+                                        <p className="text-gray-400 font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-xs flex items-center justify-center md:justify-start gap-2 sm:gap-3">
                                             <Star size={14} className="text-yellow-400 fill-yellow-400" />
                                             <span>{t.brandPage.collection} • {brandProducts.length} {t.brandPage.itemsAvailable}</span>
                                         </p>
@@ -154,7 +154,7 @@ export default function BrandsPage() {
                                 </div>
 
                                 {brandProducts.length > 0 ? (
-                                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 md:gap-10">
+                                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-6 md:gap-10">
                                         {brandProducts.map(product => (
                                             <div key={product._id} className="transform hover:-translate-y-2 transition-transform duration-500">
                                                 <ProductCard product={product} />

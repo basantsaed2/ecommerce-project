@@ -37,11 +37,11 @@ export default function MinimalProducts({
     );
 
     return (
-        <section className="w-full px-4 py-10 sm:px-6">
-            <h2 className="text-2xl font-bold text-primary mb-6">
+        <section className="w-full px-3 sm:px-6 py-8 sm:py-10">
+            <h2 className="text-xl sm:text-2xl font-bold text-primary mb-5 sm:mb-6">
                 {title || t.sections.featuredProducts}
             </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
                 {filtered.slice(0, 8).map((product) => (
                     <ProductCard key={product._id} product={product} />
                 ))}

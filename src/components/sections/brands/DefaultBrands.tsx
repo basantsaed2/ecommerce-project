@@ -38,25 +38,25 @@ export default function DefaultBrands({
     const secondRowItems = secondRow.length > 1 ? [...secondRow, ...secondRow, ...secondRow] : secondRow;
 
     return (
-        <section className="w-full px-4 py-12 sm:px-6 md:py-16 bg-[var(--color-surface)] backdrop-blur-xl rounded-[3rem] border border-[var(--color-border)] shadow-xl overflow-hidden my-6">
-            <div className="flex flex-col items-center text-center mb-10 px-6">
-                <span className="text-xs font-black uppercase tracking-[0.3em] text-[var(--color-text-muted)] mb-2 block">
+        <section className="w-full px-3 sm:px-6 py-10 md:py-16 bg-[var(--color-surface)] backdrop-blur-xl rounded-3xl md:rounded-[3rem] border border-[var(--color-border)] shadow-xl overflow-hidden my-6">
+            <div className="flex flex-col items-center text-center mb-8 sm:mb-10 px-4 sm:px-6">
+                <span className="text-xs font-black uppercase tracking-[0.25em] sm:tracking-[0.3em] text-[var(--color-text-muted)] mb-2 block">
                     {subtitle || t.sections.officialPartners}
                 </span>
-                <h2 className="text-3xl md:text-5xl font-black text-[var(--color-text)] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-[var(--color-text)] tracking-tight">
                     {title || t.sections.featuredBrands}
                 </h2>
             </div>
 
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-5 sm:gap-6">
                 {/* Row 1 */}
-                <div className="relative flex overflow-hidden px-5 md:px-8">
-                    <div className="animate-marquee flex items-center gap-6 py-2">
+                <div className="relative flex overflow-hidden px-2 sm:px-5 md:px-8">
+                    <div className="animate-marquee flex items-center gap-4 sm:gap-6 py-2">
                         {firstRowItems.map((brand, idx) => (
                             <Link
                                 key={`${brand._id}-r1-${idx}`}
                                 href={`/brands#${brand._id}`}
-                                className="min-w-[160px] md:min-w-[200px] h-28 md:h-36 bg-[var(--color-background)] backdrop-blur-sm border border-[var(--color-border)] rounded-2xl flex flex-col items-center justify-center gap-2 p-4 hover:shadow-xl hover:border-[var(--color-text-muted)] transition-all duration-300 group"
+                                className="min-w-[140px] sm:min-w-[160px] md:min-w-[200px] h-24 sm:h-28 md:h-36 bg-[var(--color-background)] backdrop-blur-sm border border-[var(--color-border)] rounded-2xl flex flex-col items-center justify-center gap-2 p-3 sm:p-4 hover:shadow-xl hover:border-[var(--color-text-muted)] transition-all duration-300 group"
                             >
                                 <img
                                     src={brand.logo}

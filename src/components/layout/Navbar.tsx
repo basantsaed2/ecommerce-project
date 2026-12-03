@@ -114,17 +114,17 @@ export default function Navbar() {
 
     return (
         <>
-            {/* --- 1. Top Navbar (Desktop) --- */}
-            <nav style={headerThemeStyle} className="store-themed-chrome sticky top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 px-6 h-20 flex items-center justify-between">
-                <Link href="/" className="flex items-center gap-2">
+            {/* --- 1. Top Navbar (Desktop & Mobile) --- */}
+            <nav style={headerThemeStyle} className="store-themed-chrome sticky top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
+                <Link href="/" className="flex items-center gap-2 min-w-0 shrink">
                     {logoUrl ? (
                         <img
                             src={logoUrl}
                             alt={storeName || 'Store'}
-                            className="h-10 max-w-[160px] md:max-w-[200px] object-contain"
+                            className="h-8 sm:h-10 max-w-[120px] sm:max-w-[160px] md:max-w-[200px] object-contain"
                         />
                     ) : (
-                        <span className="text-2xl font-black tracking-tighter text-primary">
+                        <span className="text-lg sm:text-2xl font-black tracking-tighter text-primary truncate max-w-[140px] sm:max-w-none">
                             {storeName || 'STORE'}<span className="text-secondary">.</span>
                         </span>
                     )}
@@ -144,7 +144,7 @@ export default function Navbar() {
                     ))}
                 </div>
 
-                <div className="flex items-center gap-3 ">
+                <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
                     <button
                         type="button"
                         onClick={toggleLanguage}
@@ -223,18 +223,18 @@ export default function Navbar() {
             </nav>
 
             {/* --- 2. Mobile Bottom Navigation (PWA Style) --- */}
-            <div style={headerThemeStyle} className="store-themed-chrome lg:hidden fixed bottom-0 left-0 w-full border-t border-gray-100 px-4 py-3 z-50 flex justify-around items-center shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
-                <Link href="/" className={`flex flex-col items-center gap-1 transition-colors ${isActive('/') ? 'text-primary' : 'text-gray-400'}`}>
-                    <Home size={22} />
-                    <span className="text-[10px] font-bold">{t.nav.home}</span>
+            <div style={headerThemeStyle} className="store-themed-chrome lg:hidden fixed bottom-0 left-0 w-full border-t border-gray-100 px-2 sm:px-4 py-2.5 z-50 flex justify-around items-center shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+                <Link href="/" className={`flex flex-col items-center gap-1 min-w-0 transition-colors ${isActive('/') ? 'text-primary' : 'text-gray-400'}`}>
+                    <Home size={20} />
+                    <span className="text-[10px] font-bold truncate max-w-[60px]">{t.nav.home}</span>
                 </Link>
-                <Link href="/categories" className={`flex flex-col items-center gap-1 transition-colors ${isActive('/categories') ? 'text-primary' : 'text-gray-400'}`}>
-                    <Grid size={22} />
-                    <span className="text-[10px] font-bold">{t.nav.categories}</span>
+                <Link href="/categories" className={`flex flex-col items-center gap-1 min-w-0 transition-colors ${isActive('/categories') ? 'text-primary' : 'text-gray-400'}`}>
+                    <Grid size={20} />
+                    <span className="text-[10px] font-bold truncate max-w-[60px]">{t.nav.categories}</span>
                 </Link>
-                <Link href="/cart" className={`relative flex flex-col items-center gap-1 transition-colors ${isActive('/cart') || isActive('/checkout') ? 'text-primary' : 'text-gray-400'}`}>
-                    <ShoppingCart size={22} />
-                    <span className="text-[10px] font-bold">{t.nav.cart}</span>
+                <Link href="/cart" className={`relative flex flex-col items-center gap-1 min-w-0 transition-colors ${isActive('/cart') || isActive('/checkout') ? 'text-primary' : 'text-gray-400'}`}>
+                    <ShoppingCart size={20} />
+                    <span className="text-[10px] font-bold truncate max-w-[60px]">{t.nav.cart}</span>
                     {cartCount > 0 && (
                         <span className={CART_COUNT_BADGE_CLASS}>
                             {cartCount}
@@ -242,20 +242,20 @@ export default function Navbar() {
                     )}
                 </Link>
                 {isLoggedIn && (
-                    <Link href="/favourite" className={`flex flex-col items-center gap-1 transition-colors ${isActive('/favourite') ? 'text-primary' : 'text-gray-400'}`}>
-                        <Heart size={22} />
-                        <span className="text-[10px] font-bold">{t.nav.wishlist}</span>
+                    <Link href="/favourite" className={`flex flex-col items-center gap-1 min-w-0 transition-colors ${isActive('/favourite') ? 'text-primary' : 'text-gray-400'}`}>
+                        <Heart size={20} />
+                        <span className="text-[10px] font-bold truncate max-w-[60px]">{t.nav.wishlist}</span>
                     </Link>
                 )}
-                <Link href={isLoggedIn ? "/profile" : "/login"} className={`flex flex-col items-center gap-1 transition-colors ${isActive('/profile') || isActive('/login') ? 'text-primary' : 'text-gray-400'}`}>
-                    <User size={22} />
-                    <span className="text-[10px] font-bold">{isLoggedIn ? t.nav.profile : t.nav.account}</span>
+                <Link href={isLoggedIn ? "/profile" : "/login"} className={`flex flex-col items-center gap-1 min-w-0 transition-colors ${isActive('/profile') || isActive('/login') ? 'text-primary' : 'text-gray-400'}`}>
+                    <User size={20} />
+                    <span className="text-[10px] font-bold truncate max-w-[60px]">{isLoggedIn ? t.nav.profile : t.nav.account}</span>
                 </Link>
             </div>
 
             {/* --- 3. Sidebar (Mobile/Tablet) --- */}
-            <aside style={headerThemeStyle} className={`store-themed-chrome fixed top-0 left-0 h-full w-72 z-[60] shadow-2xl transform transition-transform duration-500 lg:hidden ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
-                <div className="p-8 flex flex-col h-full">
+            <aside style={headerThemeStyle} className={`store-themed-chrome fixed top-0 left-0 h-full w-72 max-w-[85vw] z-[60] shadow-2xl transform transition-transform duration-500 lg:hidden overflow-y-auto ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+                <div className="p-6 sm:p-8 flex flex-col min-h-full">
                     <div className="flex justify-between items-center mb-10">
                         {logoUrl ? (
                             <img src={logoUrl} alt={storeName || 'Store'} className="h-8 max-w-[140px] object-contain" />

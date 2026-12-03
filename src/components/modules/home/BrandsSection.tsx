@@ -27,14 +27,14 @@ export default function BrandsSection() {
     const secondRowItems = secondRow.length > 1 ? [...secondRow, ...secondRow, ...secondRow] : secondRow;
 
     return (
-        <section className="w-full px-4 py-12 sm:px-6 md:py-16 bg-white/30 backdrop-blur-xl rounded-[3rem] mt-12 border border-white/40 shadow-2xl shadow-primary/5 overflow-hidden">
-            <div className="flex flex-col items-center text-center mb-10 px-2">
-                <div className="flex items-center gap-3 mb-4">
-                    <span className="w-12 h-[2px] bg-secondary/30" />
-                    <span className="text-[10px] font-black uppercase tracking-[0.5em] text-secondary">{t.home.globalPartners}</span>
-                    <span className="w-12 h-[2px] bg-secondary/30" />
+        <section className="w-full px-3 sm:px-6 py-10 md:py-16 bg-white/30 backdrop-blur-xl rounded-3xl md:rounded-[3rem] mt-8 sm:mt-12 border border-white/40 shadow-2xl shadow-primary/5 overflow-hidden relative">
+            <div className="flex flex-col items-center text-center mb-8 sm:mb-10 px-2">
+                <div className="flex items-center gap-3 mb-3 sm:mb-4">
+                    <span className="w-8 sm:w-12 h-[2px] bg-secondary/30" />
+                    <span className="text-[10px] font-black uppercase tracking-[0.35em] sm:tracking-[0.5em] text-secondary">{t.home.globalPartners}</span>
+                    <span className="w-8 sm:w-12 h-[2px] bg-secondary/30" />
                 </div>
-                <h2 className="text-3xl md:text-5xl font-black text-primary tracking-tighter leading-tight">
+                <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-primary tracking-tighter leading-tight">
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-primary bg-[length:200%_auto] animate-pulse">{t.sections.featuredBrands}</span>
                 </h2>
             </div>
@@ -90,8 +90,8 @@ export default function BrandsSection() {
             </div>
 
             {/* Glassy Fades */}
-            <div className="absolute top-0 left-0 h-full w-40 bg-gradient-to-r from-white via-white/40 to-transparent z-10 pointer-events-none" />
-            <div className="absolute top-0 right-0 h-full w-40 bg-gradient-to-l from-white via-white/40 to-transparent z-10 pointer-events-none" />
+            <div className="absolute top-0 left-0 h-full w-8 sm:w-24 md:w-40 bg-gradient-to-r from-white via-white/40 to-transparent z-10 pointer-events-none" />
+            <div className="absolute top-0 right-0 h-full w-8 sm:w-24 md:w-40 bg-gradient-to-l from-white via-white/40 to-transparent z-10 pointer-events-none" />
         </section>
     );
 }

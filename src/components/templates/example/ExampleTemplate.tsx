@@ -215,37 +215,37 @@ export default function ExampleTemplate({
       </div>
 
       {/* ── Main Header (Logo, Search, Icons) ─────────────────────────── */}
-      <header className="py-4 border-b" style={{ backgroundColor: activeBackground || '#ffffff', borderColor: 'var(--bs-border)', color: activeTextPrimary || '#111827' }}>
-        <div className="max-w-[1400px] mx-auto px-6 flex items-center justify-between gap-6">
-          <Link href="/" className="flex items-center gap-2 text-3xl font-extrabold tracking-tight shrink-0">
+      <header className="py-3 sm:py-4 border-b" style={{ backgroundColor: activeBackground || '#ffffff', borderColor: 'var(--bs-border)', color: activeTextPrimary || '#111827' }}>
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 flex flex-wrap md:flex-nowrap items-center justify-between gap-3 md:gap-6">
+          <Link href="/" className="flex items-center gap-2 text-xl sm:text-3xl font-extrabold tracking-tight shrink-0 order-1 max-w-[140px] sm:max-w-none">
               {header.logo || logoUrl ? (
-              <img src={header.logo || logoUrl || undefined} alt={localizedHeaderTitle || storeName || t.sections.storeLogo} className="h-10 w-auto object-contain" />
+              <img src={header.logo || logoUrl || undefined} alt={localizedHeaderTitle || storeName || t.sections.storeLogo} className="h-8 sm:h-10 w-auto object-contain" />
             ) : (
-              <span className="text-[var(--bs-text)]">{storeName}</span>
+              <span className="text-[var(--bs-text)] truncate">{storeName}</span>
             )}
           </Link>
 
-          <div className="flex-1 max-w-[650px] mx-4">
+          <div className="order-3 w-full md:order-2 md:flex-1 md:max-w-[650px] md:mx-4">
             <div className="flex items-center border-2 border-[var(--bs-primary)] rounded-md overflow-hidden">
               <input
                 type="text"
                 placeholder={t.common.searchPlaceholder}
                 value={currentSearch}
                 onChange={(e) => setCurrentSearch(e.target.value)}
-                className="w-full px-4 py-2.5 text-sm outline-none text-[var(--bs-text)] placeholder:text-[var(--bs-text-muted)]"
+                className="w-full px-3 sm:px-4 py-2 sm:py-2.5 text-sm outline-none text-[var(--bs-text)] placeholder:text-[var(--bs-text-muted)] min-w-0"
                 style={{ backgroundColor: 'transparent' }}
 
               />
               <button 
                 type="button"
-                className="bg-[var(--bs-primary)] text-[var(--bs-on-primary)] px-6 py-2.5 text-xs font-bold uppercase tracking-wider flex items-center gap-2 hover:brightness-110 transition-all shrink-0"
+                className="bg-[var(--bs-primary)] text-[var(--bs-on-primary)] px-4 sm:px-6 py-2 sm:py-2.5 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 sm:gap-2 hover:brightness-110 transition-all shrink-0"
               >
-                <Search size={15} /> {t.common.search.replace('...', '')}
+                <Search size={15} /> <span className="hidden sm:inline">{t.common.search.replace('...', '')}</span>
               </button>
             </div>
           </div>
 
-          <div className="flex items-center gap-5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-4 md:gap-5 shrink-0 order-2 md:order-3">
             <button
               type="button"
               onClick={toggleLanguage}
@@ -267,8 +267,8 @@ export default function ExampleTemplate({
             >
               {themeMode === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
             </button>
-            <Link href="/favourite" aria-label={t.nav.wishlist} className={`relative p-2 transition-colors hover:opacity-70 text-[var(--bs-text)]`}>
-              <Heart size={24} />
+            <Link href="/favourite" aria-label={t.nav.wishlist} className={`relative p-1.5 sm:p-2 transition-colors hover:opacity-70 text-[var(--bs-text)]`}>
+              <Heart size={20} className="sm:w-6 sm:h-6" />
             </Link>
             <Link
               href="/cart"
@@ -276,7 +276,7 @@ export default function ExampleTemplate({
               className={headerActionClassName}
               style={headerActionStyle}
             >
-              <ShoppingBag size={20} />
+              <ShoppingBag size={18} className="sm:w-5 sm:h-5" />
               {cartCount > 0 && (
                 <span className={CART_COUNT_BADGE_CLASS}>
                   {cartCount}
@@ -287,9 +287,9 @@ export default function ExampleTemplate({
               href={token ? '/profile' : '/login'}
               aria-label={token ? t.nav.profile : t.nav.login}
               title={token ? t.nav.profile : t.nav.login}
-              className={`relative p-2 transition-colors hover:opacity-70 text-[var(--bs-text)]`}
+              className={`relative p-1.5 sm:p-2 transition-colors hover:opacity-70 text-[var(--bs-text)]`}
             >
-              <UserRound size={24} />
+              <UserRound size={20} className="sm:w-6 sm:h-6" />
             </Link>
           </div>
         </div>
@@ -322,8 +322,8 @@ export default function ExampleTemplate({
 
       {/* ── Hero Section (Top Categories + Main Hero) ──────────────────── */}
       {showHero && (
-        <section className="max-w-[1400px] mx-auto px-6 pt-6">
-          <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-6">
+        <section className="max-w-[1400px] mx-auto px-4 sm:px-6 pt-4 sm:pt-6">
+          <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-4 sm:gap-6">
             
             {/* Dynamic Left Categories */}
             <div className={`bg-[var(--bs-surface)] border border-[var(--bs-border)] divide-y divide-[var(--bs-border)] ${catMenuOpen ? 'block' : 'hidden lg:block'}`}>
@@ -339,14 +339,14 @@ export default function ExampleTemplate({
             </div>
 
             {/* Dynamic Main Hero Banner */}
-            <div className="relative rounded-lg overflow-hidden bg-[var(--bs-surface)] min-h-[380px] flex items-center border border-[var(--bs-border)]">
+            <div className="relative rounded-lg overflow-hidden bg-[var(--bs-surface)] min-h-[280px] sm:min-h-[380px] flex items-center border border-[var(--bs-border)]">
               {heroMainBanner ? (
-                <div className="w-full h-full relative grid grid-cols-1 md:grid-cols-2 items-center p-8" style={{ background: 'linear-gradient(90deg, var(--bs-primary), color-mix(in srgb, var(--bs-primary) 75%, var(--bs-bg)))', color: 'var(--bs-on-primary)' }}>
-                  <div className="space-y-4 z-10">
+                <div className="w-full h-full relative grid grid-cols-1 md:grid-cols-2 items-center p-5 sm:p-8" style={{ background: 'linear-gradient(90deg, var(--bs-primary), color-mix(in srgb, var(--bs-primary) 75%, var(--bs-bg)))', color: 'var(--bs-on-primary)' }}>
+                  <div className="space-y-3 sm:space-y-4 z-10">
                     <span className="text-xs font-bold tracking-widest uppercase border border-current px-3 py-1 rounded-full">
                       {t.sections.onlineShop}
                     </span>
-                    <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tight leading-tight">
+                    <h1 className="text-2xl sm:text-3xl md:text-5xl font-black uppercase tracking-tight leading-tight">
                       {heroTitle}
                     </h1>
                     <p className="text-xs opacity-90 max-w-md leading-relaxed">
@@ -380,17 +380,17 @@ export default function ExampleTemplate({
       {/* ── Shop by Category Section ────────────────────────────────── */}
       {categories.length > 0 && (
         <section className="max-w-[1400px] mx-auto px-4 py-12 sm:px-6">
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-widest text-[var(--bs-text-muted)] mb-1">{t.sections.exploreCatalogLabel}</p>
-              <h2 className="text-2xl font-black text-[var(--bs-text)]">{t.sections.shopBy} <span className="text-[var(--bs-text-muted)] italic">{t.sections.collection}.</span></h2>
+              <h2 className="text-xl sm:text-2xl font-black text-[var(--bs-text)]">{t.sections.shopBy} <span className="text-[var(--bs-text-muted)] italic">{t.sections.collection}.</span></h2>
               <p className="text-xs text-[var(--bs-text-muted)] mt-1">{t.sections.catalogDescription}</p>
             </div>
-            <Link href="/categories" className="bg-[var(--bs-primary)] text-[var(--bs-on-primary)] text-xs font-bold uppercase px-4 py-2 rounded hover:brightness-110 flex items-center gap-1.5">
+            <Link href="/categories" className="bg-[var(--bs-primary)] text-[var(--bs-on-primary)] text-xs font-bold uppercase px-4 py-2 rounded hover:brightness-110 flex items-center gap-1.5 shrink-0">
               {t.common.viewAll}
             </Link>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
             {categories.map((cat) => (
               <Link
                 key={cat._id}
@@ -444,15 +444,15 @@ export default function ExampleTemplate({
 
       {/* ── Featured Products ──────────────────────────────────────────── */}
       {showFeaturedProducts && filteredProducts.length > 0 && (
-        <section className="max-w-[1400px] mx-auto px-4 py-12 sm:px-6">
-          <div className="flex items-center justify-between mb-6">
-                                    <h2 className="text-3xl md:text-4xl font-black tracking-tight text-[var(--bs-text)]">{t.sections.featuredProductsHeading}</h2>
-            <Link href="/products" className="bg-[var(--bs-primary)] text-[var(--bs-on-primary)] text-xs font-bold uppercase px-4 py-2 rounded hover:brightness-110">
+        <section className="max-w-[1400px] mx-auto px-4 py-10 sm:py-12 sm:px-6">
+          <div className="flex items-center justify-between gap-4 mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-[var(--bs-text)]">{t.sections.featuredProductsHeading}</h2>
+            <Link href="/products" className="bg-[var(--bs-primary)] text-[var(--bs-on-primary)] text-xs font-bold uppercase px-4 py-2 rounded hover:brightness-110 shrink-0">
               {t.sections.seeAll}
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {filteredProducts.slice(0, 4).map((prod) => (
               <SharedProductCard key={prod._id} product={prod} badge={t.sections.newLabel} />
             ))}
@@ -462,15 +462,15 @@ export default function ExampleTemplate({
 
       {/* ── New Arrivals ──────────────────────────────────────────────── */}
       {showNewArrivals && newArrivals.length > 0 && (
-        <section className="max-w-[1400px] mx-auto px-4 py-12 sm:px-6">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold text-[var(--bs-text)]">{t.sections.newArrivalsHeading}</h2>
-            <Link href="/products" className="bg-[var(--bs-primary)] text-[var(--bs-on-primary)] text-xs font-bold uppercase px-4 py-2 rounded hover:brightness-110">
+        <section className="max-w-[1400px] mx-auto px-4 py-10 sm:py-12 sm:px-6">
+          <div className="flex items-center justify-between gap-4 mb-6">
+            <h2 className="text-xl sm:text-2xl font-bold text-[var(--bs-text)]">{t.sections.newArrivalsHeading}</h2>
+            <Link href="/products" className="bg-[var(--bs-primary)] text-[var(--bs-on-primary)] text-xs font-bold uppercase px-4 py-2 rounded hover:brightness-110 shrink-0">
               {t.sections.seeAll}
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {newArrivals.map((prod) => (
               <SharedProductCard key={prod._id} product={prod} badge={t.sections.newLabel} />
             ))}
@@ -480,15 +480,15 @@ export default function ExampleTemplate({
 
       {/* ── Trending Products ─────────────────────────────────────────── */}
       {showProducts && trendingProducts.length > 0 && (
-        <section className="max-w-[1400px] mx-auto px-4 py-12 sm:px-6">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold text-[var(--bs-text)]">{t.sections.trendingProductsHeading}</h2>
-            <Link href="/products" className="bg-[var(--bs-primary)] text-[var(--bs-on-primary)] text-xs font-bold uppercase px-4 py-2 rounded hover:brightness-110">
+        <section className="max-w-[1400px] mx-auto px-4 py-10 sm:py-12 sm:px-6">
+          <div className="flex items-center justify-between gap-4 mb-6">
+            <h2 className="text-xl sm:text-2xl font-bold text-[var(--bs-text)]">{t.sections.trendingProductsHeading}</h2>
+            <Link href="/products" className="bg-[var(--bs-primary)] text-[var(--bs-on-primary)] text-xs font-bold uppercase px-4 py-2 rounded hover:brightness-110 shrink-0">
               {t.sections.seeAll}
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {trendingProducts.map((prod) => (
               <SharedProductCard key={prod._id} product={prod} />
             ))}
@@ -501,8 +501,8 @@ export default function ExampleTemplate({
 
       {/* ── Footer ────────────────────────────────────────────────────── */}
       {showFooter && (
-        <footer className="bg-[var(--bs-surface)] border-t border-[var(--bs-border)] pt-16 pb-8 text-xs text-[var(--bs-text-muted)] mt-16">
-          <div className="max-w-[1400px] mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8 pb-12 border-b border-[var(--bs-border)]">
+        <footer className="bg-[var(--bs-surface)] border-t border-[var(--bs-border)] pt-12 sm:pt-16 pb-24 lg:pb-8 text-xs text-[var(--bs-text-muted)] mt-12 sm:mt-16">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 pb-10 sm:pb-12 border-b border-[var(--bs-border)]">
             
             <div>
               {(footer.logo || logoUrl) && (

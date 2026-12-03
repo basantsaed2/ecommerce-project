@@ -20,7 +20,7 @@ export default function ModernFooter({ title }: ModernFooterProps) {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="w-full bg-gray-900 text-white mt-20 pt-16 pb-12 rounded-t-[3rem]">
+        <footer className="w-full bg-gray-900 text-white mt-12 sm:mt-20 pt-12 sm:pt-16 pb-24 lg:pb-12 rounded-t-[2rem] sm:rounded-t-[3rem]">
             <div className="max-w-6xl mx-auto px-6 flex flex-col items-center text-center gap-8">
                 {/* Logo & Name */}
                 <Link href="/" className="flex items-center gap-2">

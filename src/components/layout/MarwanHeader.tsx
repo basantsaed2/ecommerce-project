@@ -165,27 +165,27 @@ export default function MarwanHeader({
             : pathname?.startsWith(item.href.split('#')[0]);
 
     return (
-        <div className="relative z-50">
+        <div className="sticky top-0 z-50 w-full">
             {announcementText && (
                 <div
-                    className="sticky top-0 z-[55] flex items-center justify-center gap-2 px-4 py-1.5 text-center text-xs font-bold"
+                    className="flex items-center justify-center gap-2 px-3 sm:px-4 py-1.5 text-center text-[11px] sm:text-xs font-bold"
                     style={isDarkMode
                         ? { background: 'var(--store-header-bg)', color: 'var(--store-header-text)', borderBottom: '1px solid var(--store-header-border)' }
                         : { background: 'var(--store-header-primary)', color: 'var(--store-header-primary-on)' }}
                 >
-                    <span>{announcementText}</span>
+                    <span className="line-clamp-1">{announcementText}</span>
                 </div>
             )}
             <header
                 style={headerThemeStyle}
-                className={`store-themed-chrome sticky z-50 border-b transition-shadow duration-300 ${announcementText ? 'top-7' : 'top-0'}`}
+                className="store-themed-chrome border-b transition-shadow duration-300"
             >
-                <div className="mx-auto flex h-[72px] max-w-[1460px] items-center justify-between gap-4 px-4">
-                    <Link href="/" className="flex h-14 w-[150px] shrink-0 items-center md:w-[220px]" aria-label={displayStoreName}>
+                <div className="mx-auto flex h-16 sm:h-[72px] max-w-[1460px] items-center justify-between gap-2 sm:gap-4 px-3 sm:px-4">
+                    <Link href="/" className="flex h-12 sm:h-14 min-w-0 max-w-[130px] sm:max-w-[180px] md:w-[220px] md:max-w-none shrink items-center" aria-label={displayStoreName}>
                         {displayLogo ? (
-                            <img src={displayLogo} alt={displayStoreName} className="max-h-14 max-w-full object-contain object-left" />
+                            <img src={displayLogo} alt={displayStoreName} className="max-h-10 sm:max-h-14 max-w-full object-contain object-left" />
                         ) : (
-                            <span className="text-[28px] font-black uppercase leading-none tracking-tight md:text-[36px]" style={{ color: 'var(--store-header-text)' }}>
+                            <span className="text-lg sm:text-2xl md:text-[36px] font-black uppercase leading-none tracking-tight truncate" style={{ color: 'var(--store-header-text)' }}>
                                 {displayStoreName}
                             </span>
                         )}
@@ -222,13 +222,13 @@ export default function MarwanHeader({
                         ))}
                     </nav>
 
-                    <div className="flex shrink-0 items-center gap-3">
+                    <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5 md:gap-3">
                         <button
                             type="button"
                             onClick={toggleLanguage}
                             aria-label={language === 'ar' ? t.sections.switchToEnglish : t.sections.switchToArabic}
                             title={language === 'ar' ? t.sections.english : t.sections.arabic}
-                            className={`${HEADER_ACTION_BASE_CLASS} text-xs font-black`}
+                            className={`${HEADER_ACTION_BASE_CLASS} text-[11px] sm:text-xs font-black`}
                             style={{ backgroundColor: 'var(--store-header-surface)', borderColor: 'var(--store-header-border)', color: 'var(--store-header-text)' }}
                         >
                             {language.toUpperCase()}
@@ -251,17 +251,17 @@ export default function MarwanHeader({
                             className={HEADER_ACTION_BASE_CLASS}
                             style={{ backgroundColor: 'var(--store-header-surface)', borderColor: 'var(--store-header-border)', color: 'var(--store-header-text)' }}
                         >
-                            <ShoppingCart size={20} />
+                            <ShoppingCart size={18} />
                             {cartCount > 0 && <span className={CART_COUNT_BADGE_CLASS}>{cartCount}</span>}
                         </Link>
                         <Link
                             href={token ? '/profile' : '/login'}
                             aria-label={token ? t.nav.profile : t.nav.login}
                             title={token ? t.nav.profile : t.nav.login}
-                            className="inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors hover:opacity-80"
+                            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors hover:opacity-80"
                             style={{ borderColor: 'var(--store-header-border)', color: 'var(--store-header-text)' }}
                         >
-                            <UserRound size={17} />
+                            <UserRound size={16} />
                         </Link>
                         {contactLinks.whatsapp && (
                             <a
@@ -282,7 +282,7 @@ export default function MarwanHeader({
                             {t.home.shopNow} →
                         </Link>
                         <button
-                            className="text-2xl leading-none lg:hidden"
+                            className="inline-flex h-9 w-9 shrink-0 items-center justify-center text-xl leading-none lg:hidden"
                             aria-label={menuOpen ? t.common.close : t.nav.menu}
                             aria-expanded={menuOpen}
                             onClick={() => setMenuOpen((current) => !current)}

@@ -43,28 +43,28 @@ export default function ProductsSection({ searchQuery = "" }: ProductsSectionPro
             <div className="absolute top-0 right-0 -z-10 w-64 h-64 bg-secondary/5 blur-[100px] rounded-full translate-x-1/2 -translate-y-1/2" />
             <div className="absolute bottom-0 left-0 -z-10 w-96 h-96 bg-primary/5 blur-[120px] rounded-full -translate-x-1/3 translate-y-1/3" />
 
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 px-4">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4 sm:gap-6 px-2 sm:px-4">
                 <div>
-                    <div className="flex items-center gap-2 mb-3">
+                    <div className="flex items-center gap-2 mb-2 sm:mb-3">
                         <span className="w-8 h-[2px] bg-secondary" />
                         <span className="text-[10px] font-black uppercase tracking-[0.3em] text-secondary">{t.home.collection}</span>
                     </div>
-                    <h2 className="text-4xl md:text-5xl font-black text-primary tracking-tighter leading-tight">
+                    <h2 className="text-2xl sm:text-4xl md:text-5xl font-black text-primary tracking-tighter leading-tight">
                         {searchQuery ? t.home.featuredSearch : t.home.featured} <span className="text-secondary">{t.nav.products}</span>
                     </h2>
                     {searchQuery && (
-                        <p className="text-gray-500 mt-4 font-bold flex items-center gap-2">
+                        <p className="text-gray-500 mt-3 sm:mt-4 font-bold flex items-center gap-2 text-sm">
                             {t.home.showingResultsFor} <span className="text-secondary italic">&ldquo;{searchQuery}&rdquo;</span>
                         </p>
                     )}
                 </div>
-                <Link href="/categories" className="group flex items-center gap-3 bg-white border border-gray-100 px-8 py-4 rounded-[1.5rem] text-sm font-black text-primary hover:border-secondary hover:text-secondary shadow-sm hover:shadow-xl transition-all active:scale-95 shrink-0">
+                <Link href="/categories" className="group w-fit flex items-center gap-3 bg-white border border-gray-100 px-5 sm:px-8 py-3 sm:py-4 rounded-2xl sm:rounded-[1.5rem] text-xs sm:text-sm font-black text-primary hover:border-secondary hover:text-secondary shadow-sm hover:shadow-xl transition-all active:scale-95 shrink-0">
                     {t.home.browseCategories} <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
                 </Link>
             </div>
 
             {filteredProducts.length === 0 ? (
-                <div className="bg-gray-50 rounded-[40px] border-2 border-dashed border-gray-200 py-32 px-12 flex flex-col items-center justify-center text-center">
+                <div className="bg-gray-50 rounded-3xl sm:rounded-[40px] border-2 border-dashed border-gray-200 py-20 sm:py-32 px-6 sm:px-12 flex flex-col items-center justify-center text-center">
                     <div className="w-20 h-20 bg-white shadow-xl rounded-2xl flex items-center justify-center mb-6 text-gray-300">
                         <Search size={40} />
                     </div>
@@ -75,7 +75,7 @@ export default function ProductsSection({ searchQuery = "" }: ProductsSectionPro
                 </div>
             ) : (
                 <>
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-8 lg:gap-10">
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 md:gap-8 lg:gap-10 px-1 sm:px-0">
                         {filteredProducts.map((product) => (
                             <ProductCard key={product._id} product={product} />
                         ))}

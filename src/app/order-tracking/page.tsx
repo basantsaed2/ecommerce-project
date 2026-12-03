@@ -97,12 +97,12 @@ export default function OrderTrackingPage() {
     };
 
     return (
-        <div className="min-h-screen bg-slate-50/50 py-12 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-4xl mx-auto space-y-8">
+        <div className="min-h-screen bg-slate-50/50 py-8 sm:py-12 px-3 sm:px-6 lg:px-8">
+            <div className="max-w-4xl mx-auto space-y-6 sm:space-y-8">
                 
                 {/* Header Section */}
                 <div className="text-center space-y-2">
-                    <h2 className="text-4xl font-black text-slate-900 tracking-tight">
+                    <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
                         {t.tracking.title}
                     </h2>
                     <p className="text-sm text-slate-500 font-medium max-w-md mx-auto">
@@ -311,13 +311,13 @@ export default function OrderTrackingPage() {
                                 <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-2">
                                     <Clock size={14} /> {language === 'ar' ? 'سجل تحديثات الشحنة' : 'Shipment Timeline'}
                                 </h3>
-                                <div className="relative pl-6 sm:pl-8 border-l-2 border-slate-100 space-y-6 pt-2">
+                                <div className="relative ps-6 sm:ps-8 border-s-2 border-slate-100 space-y-6 pt-2">
                                     {orderData.statusHistory.map((entry: any, hIdx: number) => {
                                         const theme = getStatusTheme(entry.status);
                                         return (
                                             <div key={entry._id || hIdx} className="relative group">
                                                 {/* Bullet dot */}
-                                                <div className="absolute -left-[31px] sm:-left-[39px] top-1 w-4 h-4 rounded-full border-2 border-white bg-slate-900 shadow-sm flex items-center justify-center" />
+                                                <div className="absolute -start-[31px] sm:-start-[39px] top-1 w-4 h-4 rounded-full border-2 border-white bg-slate-900 shadow-sm flex items-center justify-center" />
                                                 <div className="space-y-1">
                                                     <div className="flex items-center gap-2 flex-wrap">
                                                         <span className={`px-2.5 py-0.5 rounded-lg text-xs font-bold border ${theme.bg}`}>

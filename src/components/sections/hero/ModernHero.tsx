@@ -29,21 +29,21 @@ export default function ModernHero({ title, subtitle }: ModernHeroProps) {
     }
 
     return (
-        <section className="w-full py-6">
-            <div className="bg-gradient-to-br from-primary/5 via-secondary/5 to-transparent rounded-[2.5rem] p-6 sm:p-10 md:p-14 border border-gray-100 shadow-xl overflow-hidden relative">
+        <section className="w-full px-3 sm:px-4 py-4 sm:py-6">
+            <div className="bg-gradient-to-br from-primary/5 via-secondary/5 to-transparent rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-10 md:p-14 border border-gray-100 shadow-xl overflow-hidden relative">
                 {/* Decorative Blobs */}
                 <div className="absolute top-0 right-0 w-80 h-80 bg-secondary/10 rounded-full blur-3xl -z-0 translate-x-1/3 -translate-y-1/3" />
                 <div className="absolute bottom-0 left-0 w-80 h-80 bg-primary/10 rounded-full blur-3xl -z-0 -translate-x-1/3 translate-y-1/3" />
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center relative z-10">
                     {/* Text Column */}
-                    <div className="lg:col-span-7 flex flex-col items-start gap-6">
-                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/10 text-secondary text-xs font-black uppercase tracking-wider border border-secondary/20">
+                    <div className="lg:col-span-7 flex flex-col items-start gap-4 sm:gap-6">
+                        <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-secondary/10 text-secondary text-[11px] sm:text-xs font-black uppercase tracking-wider border border-secondary/20">
                             <Sparkles size={14} className="animate-spin" />
                             {subtitle || t.sections.modernSelection}
                         </div>
 
-                        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-primary tracking-tight leading-[1.1]">
+                        <h1 className="text-2xl sm:text-5xl lg:text-6xl font-black text-primary tracking-tight leading-[1.1]">
                             {title || t.sections.modernTrends}
                         </h1>
 
@@ -51,10 +51,10 @@ export default function ModernHero({ title, subtitle }: ModernHeroProps) {
                             {t.sections.modernHeroDescription}
                         </p>
 
-                        <div className="flex flex-wrap items-center gap-4 pt-2">
+                        <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
                             <Link 
                                 href="/categories" 
-                                className="bg-primary text-white hover:bg-secondary px-8 py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 shadow-xl shadow-primary/20 hover:shadow-secondary/30 transition-all duration-300 hover:scale-105 active:scale-95"
+                                className="bg-primary text-white hover:bg-secondary px-6 sm:px-8 py-3 sm:py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-2 shadow-xl shadow-primary/20 hover:shadow-secondary/30 transition-all duration-300 hover:scale-105 active:scale-95"
                             >
                                 {t.home.exploreCatalog}
                                 <ArrowUpRight size={18} />
@@ -62,13 +62,13 @@ export default function ModernHero({ title, subtitle }: ModernHeroProps) {
 
                             <Link 
                                 href="/brands" 
-                                className="bg-white text-primary border border-gray-200 hover:border-secondary px-6 py-4 rounded-2xl font-bold text-sm sm:text-base hover:bg-gray-50 transition-all shadow-sm"
+                                className="bg-white text-primary border border-gray-200 hover:border-secondary px-5 sm:px-6 py-3 sm:py-4 rounded-2xl font-bold text-sm sm:text-base hover:bg-gray-50 transition-all shadow-sm"
                             >
                                 {t.sections.topBrands}
                             </Link>
                         </div>
 
-                        <div className="flex items-center gap-6 pt-4 border-t border-gray-200/70 w-full text-xs font-semibold text-gray-500">
+                        <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-4 border-t border-gray-200/70 w-full text-xs font-semibold text-gray-500">
                             <div className="flex items-center gap-2">
                                 <Truck size={16} className="text-secondary" />
                                 <span>{t.sections.expressFreeDelivery}</span>

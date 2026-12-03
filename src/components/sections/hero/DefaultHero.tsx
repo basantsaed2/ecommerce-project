@@ -78,8 +78,8 @@ export default function DefaultHero({ title, subtitle }: HeroProps) {
     }
 
     return (
-        <section className="w-full py-3 relative">
-            <div className="w-full h-[300px] sm:h-[380px] md:h-[480px] lg:h-[560px] relative rounded-3xl overflow-hidden shadow-2xl group">
+        <section className="w-full px-3 sm:px-4 py-3 relative">
+            <div className="w-full h-[260px] sm:h-[380px] md:h-[480px] lg:h-[560px] relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl group">
                 {displayImages.map((image, index) => {
                     const fallbackData = FALLBACK_BANNERS[index] || FALLBACK_BANNERS[0];
                     const displayTitle = title || getLocalized(homeBanner, 'title') || t.sections[fallbackData.titleKey];

@@ -13,6 +13,7 @@ import { useRouter } from 'next/navigation';
 import {
     getProductAvailableStock,
     getProductPriceInfo,
+    hasProductPurchasableStock,
     findImageForOption,
     isColorVariation,
     getColorHex,
@@ -51,11 +52,8 @@ export default function ProductDialog({ productId, isOpen, onClose }: ProductDia
 
     const productQuantity = product?.quantity ?? 0;
 
-    // Product has stock if product.quantity > 0 or if any SKU has stock
-    const hasAvailableStock = productQuantity > 0
-        || (product?.skus?.some(sku => (sku.quantity ?? 0) > 0) ?? false)
-        || (product?.variations?.some(variation => variation.options.some(option => (option.quantity ?? 0) > 0)) ?? false);
-    const hasVariantStock = hasAvailableStock;
+    // Product has purchasable stock only if product has stock AND (if variations exist) at least one valid variation/SKU has stock
+    const hasAvailableStock = hasProductPurchasableStock(product);
 
     const getSkuStock = (sku: any): number => {
         if (!sku) return productQuantity;
@@ -181,16 +179,18 @@ export default function ProductDialog({ productId, isOpen, onClose }: ProductDia
         return getProductPriceInfo(product as Product, currentSkuObj ?? selectedOptionWithPrice);
     }, [product, currentSkuObj, selectedOptionWithPrice]);
 
-    const currentStock = getProductAvailableStock(product, {
-        quantity: currentSkuObj?.quantity,
-        selectedVariations: Object.values(selectedOptions).map(optionId => ({ optionId })),
-    }) ?? 0;
+    const currentStock = hasAvailableStock
+        ? (getProductAvailableStock(product, {
+            quantity: currentSkuObj?.quantity,
+            selectedVariations: Object.values(selectedOptions).map(optionId => ({ optionId })),
+        }) ?? 0)
+        : 0;
     const isOutOfStock = !hasAvailableStock || currentStock <= 0;
 
     const isOptionInStock = (optionId: string): boolean => {
         const option = product?.variations?.flatMap(variation => variation.options).find(item => item._id === optionId);
         if (typeof option?.quantity === 'number') return option.quantity > 0;
-        if (!product?.skus) return productQuantity > 0;
+        if (!product?.skus || product.skus.length === 0) return productQuantity > 0;
         return product.skus.some(sku =>
             getSkuStock(sku) > 0 && sku.option_ids.includes(optionId)
         );
@@ -345,33 +345,33 @@ export default function ProductDialog({ productId, isOpen, onClose }: ProductDia
 
     return createPortal(
         <div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-2.5 sm:p-4"
             onClick={onClose}
         >
             <div
-                className="bg-white w-full max-w-4xl rounded-[2.5rem] shadow-2xl overflow-y-auto md:overflow-hidden relative flex flex-col md:flex-row transform transition-all max-h-[95vh] md:max-h-[90vh]"
+                className="bg-white w-full max-w-4xl rounded-3xl sm:rounded-[2.5rem] shadow-2xl overflow-y-auto md:overflow-hidden relative flex flex-col md:flex-row transform transition-all max-h-[92vh] md:max-h-[90vh]"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Close Button */}
                 <button
                     onClick={onClose}
-                    className="absolute top-4 right-4 z-[110] p-2.5 bg-white/90 backdrop-blur-sm hover:bg-red-500 text-gray-600 hover:text-white rounded-full transition-all active:scale-95 shadow-md border border-gray-100"
+                    className="absolute top-3 right-3 sm:top-4 sm:right-4 z-[110] p-2 sm:p-2.5 bg-white/90 backdrop-blur-sm hover:bg-red-500 text-gray-600 hover:text-white rounded-full transition-all active:scale-95 shadow-md border border-gray-100"
                 >
                     <X size={20} strokeWidth={2.5} />
                 </button>
 
                 {isLoading || !product ? (
-                    <div className="w-full h-96 flex items-center justify-center">
+                    <div className="w-full h-72 sm:h-96 flex items-center justify-center">
                         <Loader2 className="animate-spin text-primary" size={40} />
                     </div>
                 ) : (
                     <>
                         {/* Image Panel */}
-                        <div className="w-full md:w-1/2 md:border-r border-gray-100 bg-gray-50 flex flex-col items-center justify-center p-6 md:p-10 relative shrink-0">
-                            <div className="relative w-full aspect-square flex items-center justify-center mb-6">
+                        <div className="w-full md:w-1/2 md:border-r border-gray-100 bg-gray-50 flex flex-col items-center justify-center p-4 sm:p-6 md:p-10 relative shrink-0">
+                            <div className="relative w-full aspect-[4/3] sm:aspect-square max-h-[240px] sm:max-h-none flex items-center justify-center mb-3 sm:mb-6">
                                 {/* Discount badge */}
                                 {priceInfo.hasDiscount && (
-                                    <div className="absolute top-0 left-0 z-10 bg-gradient-to-r from-red-600 to-rose-500 text-white font-black text-xs px-3 py-1.5 rounded-xl uppercase tracking-wider shadow-md flex items-center gap-1">
+                                    <div className="absolute top-0 left-0 z-10 bg-gradient-to-r from-red-600 to-rose-500 text-white font-black text-[10px] sm:text-xs px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl uppercase tracking-wider shadow-md flex items-center gap-1">
                                         <Tag size={12} className="fill-current" />
                                         -{priceInfo.discountPercent}% {t.product.discount}
                                     </div>
@@ -380,11 +380,11 @@ export default function ProductDialog({ productId, isOpen, onClose }: ProductDia
                                 <img
                                     src={selectedImage || allImages[0] || product.image || logoUrl || undefined}
                                     alt={getLocalized(product)}
-                                    className={`max-w-full max-h-full object-contain drop-shadow-xl transition-all duration-500 ${product.quantity > 0 ? 'hover:scale-105' : 'grayscale opacity-60'}`}
+                                    className={`max-w-full max-h-full object-contain drop-shadow-xl transition-all duration-500 ${hasAvailableStock ? 'hover:scale-105' : 'grayscale opacity-60'}`}
                                 />
-                                {product.quantity <= 0 && (
+                                {!hasAvailableStock && (
                                     <div className="absolute inset-0 flex items-center justify-center bg-white/40 backdrop-blur-sm rounded-3xl">
-                                        <div className="bg-red-500 text-white font-black px-6 py-2 rounded-xl transform -rotate-12 shadow-xl text-lg tracking-widest uppercase border-4 border-white">
+                                        <div className="bg-red-500 text-white font-black px-5 sm:px-6 py-1.5 sm:py-2 rounded-xl transform -rotate-12 shadow-xl text-sm sm:text-lg tracking-widest uppercase border-4 border-white">
                                             {t.product.outOfStock}
                                         </div>
                                     </div>
@@ -415,7 +415,7 @@ export default function ProductDialog({ productId, isOpen, onClose }: ProductDia
                         </div>
 
                         {/* Content Panel */}
-                        <div className="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-between md:overflow-y-auto">
+                        <div className="w-full md:w-1/2 p-5 sm:p-6 md:p-8 flex flex-col justify-between md:overflow-y-auto">
                             <div>
                                 {/* Brand & Category tags */}
                                 <div className="flex items-center gap-2 mb-3 flex-wrap">
@@ -432,30 +432,30 @@ export default function ProductDialog({ productId, isOpen, onClose }: ProductDia
                                     )}
                                 </div>
 
-                                <h1 className="text-xl md:text-2xl font-black text-primary mb-2 leading-tight">
+                                <h1 className="text-lg sm:text-xl md:text-2xl font-black text-primary mb-2 leading-tight">
                                     {getLocalized(product)}
                                 </h1>
 
                                 {/* Price Box */}
-                                <div className="flex items-baseline gap-2 mb-4">
-                                    <span className="text-3xl font-black text-primary">
+                                <div className="flex items-baseline gap-2 mb-4 flex-wrap">
+                                    <span className="text-2xl sm:text-3xl font-black text-primary">
                                         {formatPrice(priceInfo.finalPrice)}
                                     </span>
                                     {priceInfo.hasDiscount && (
-                                        <span className="text-base font-bold text-gray-600 line-through">
+                                        <span className="text-sm sm:text-base font-bold text-gray-600 line-through">
                                             {formatPrice(priceInfo.mainPrice)}
                                         </span>
                                     )}
                                 </div>
 
                                 {product.description && (
-                                    <p className="text-gray-700 text-sm mb-6 leading-relaxed line-clamp-3">
+                                    <p className="text-gray-700 text-xs sm:text-sm mb-5 sm:mb-6 leading-relaxed line-clamp-3">
                                         {getLocalized(product, 'description')}
                                     </p>
                                 )}
 
                                 {/* Variations */}
-                                {hasVariantStock && product?.variations && product.variations.length > 0 && (
+                                {product?.variations && product.variations.length > 0 && (
                                     <div className="space-y-4 mb-6">
                                         {product.variations.map(variation => (
                                             <div key={variation._id}>
@@ -512,58 +512,54 @@ export default function ProductDialog({ productId, isOpen, onClose }: ProductDia
                             </div>
 
                             {/* Controls */}
-                            <div className="space-y-4 mt-auto">
-                                <div className="flex items-center justify-between">
-                                    <label className="text-xs font-bold text-gray-700 uppercase tracking-wider">{t.product.quantity}</label>
-                                    <div className="flex items-center gap-3 bg-gray-50 border border-gray-100 rounded-xl p-1 shadow-inner">
+                            {!isOutOfStock ? (
+                                <div className="space-y-4 mt-auto">
+                                    <div className="flex items-center justify-between">
+                                        <label className="text-xs font-bold text-gray-700 uppercase tracking-wider">{t.product.quantity}</label>
+                                        <div className="flex items-center gap-3 bg-gray-50 border border-gray-100 rounded-xl p-1 shadow-inner">
+                                            <button
+                                                onClick={() => setQuantity(q => Math.max(1, q - 1))}
+                                                className="w-8 h-8 flex items-center justify-center bg-white border border-gray-100 rounded-lg text-primary hover:text-primary active:scale-90"
+                                            >
+                                                <Minus size={14} strokeWidth={2.5} />
+                                            </button>
+                                            <span className="w-6 text-center font-black text-sm">{quantity}</span>
+                                            <button
+                                                onClick={() => setQuantity(q => Math.min(currentStock, q + 1))}
+                                                className="w-8 h-8 flex items-center justify-center bg-white border border-gray-100 rounded-lg text-primary hover:text-primary active:scale-90"
+                                            >
+                                                <Plus size={14} strokeWidth={2.5} />
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex flex-col gap-2.5">
                                         <button
-                                            onClick={() => setQuantity(q => Math.max(1, q - 1))}
-                                            className="w-8 h-8 flex items-center justify-center bg-white border border-gray-100 rounded-lg text-primary hover:text-primary active:scale-90"
+                                            onClick={handleAddToCart}
+                                            className="w-full py-3 rounded-xl font-black text-sm flex items-center justify-center gap-2 transition-all shadow-md active:scale-[0.98] border-2 bg-white text-primary border-primary hover:bg-primary hover:text-[var(--color-on-primary)]"
                                         >
-                                            <Minus size={14} strokeWidth={2.5} />
+                                            <ShoppingCart size={16} strokeWidth={2.5} />
+                                            {`${t.product.addToCart} • ${formatPrice(priceInfo.finalPrice * quantity)}`}
                                         </button>
-                                        <span className="w-6 text-center font-black text-sm">{quantity}</span>
+
                                         <button
-                                            onClick={() => setQuantity(q => Math.min(currentStock, q + 1))}
-                                            className="w-8 h-8 flex items-center justify-center bg-white border border-gray-100 rounded-lg text-primary hover:text-primary active:scale-90"
+                                            onClick={handleBuyNow}
+                                            disabled={isBuyingNow}
+                                            className="w-full py-3 rounded-xl font-black text-sm flex items-center justify-center gap-2 transition-all shadow-lg active:scale-[0.98] bg-primary text-[var(--color-on-primary)] hover:brightness-90 disabled:opacity-60"
                                         >
-                                            <Plus size={14} strokeWidth={2.5} />
+                                            {isBuyingNow
+                                                ? <Loader2 size={16} className="animate-spin" />
+                                                : <Zap size={16} strokeWidth={2.5} />
+                                            }
+                                            {isBuyingNow ? t.product.processing : t.product.buyNow}
                                         </button>
                                     </div>
                                 </div>
-
-                                <div className="flex flex-col gap-2.5">
-                                    <button
-                                        onClick={handleAddToCart}
-                                        disabled={isOutOfStock}
-                                        className={`w-full py-3 rounded-xl font-black text-sm flex items-center justify-center gap-2 transition-all shadow-md active:scale-[0.98] border-2 ${!isOutOfStock
-                                            ? 'bg-white text-primary border-primary hover:bg-primary hover:text-[var(--color-on-primary)]'
-                                            : 'bg-gray-100 text-gray-300 cursor-not-allowed border-gray-100 shadow-none'
-                                            }`}
-                                    >
-                                        <ShoppingCart size={16} strokeWidth={2.5} />
-                                        {!isOutOfStock
-                                            ? `${t.product.addToCart} • ${formatPrice(priceInfo.finalPrice * quantity)}`
-                                            : t.product.outOfStock
-                                        }
-                                    </button>
-
-                                    <button
-                                        onClick={handleBuyNow}
-                                        disabled={isOutOfStock || isBuyingNow}
-                                        className={`w-full py-3 rounded-xl font-black text-sm flex items-center justify-center gap-2 transition-all shadow-lg active:scale-[0.98] ${!isOutOfStock
-                                            ? 'bg-primary text-[var(--color-on-primary)] hover:brightness-90'
-                                            : 'bg-gray-100 text-gray-300 cursor-not-allowed'
-                                            }`}
-                                    >
-                                        {isBuyingNow
-                                            ? <Loader2 size={16} className="animate-spin" />
-                                            : <Zap size={16} strokeWidth={2.5} />
-                                        }
-                                        {isBuyingNow ? t.product.processing : (isOutOfStock ? t.product.outOfStock : t.product.buyNow)}
-                                    </button>
+                            ) : (
+                                <div className="mt-auto rounded-2xl border border-red-100 bg-red-50 px-4 py-3 text-center text-xs sm:text-sm font-black uppercase tracking-wider text-red-600">
+                                    {t.product.outOfStock}
                                 </div>
-                            </div>
+                            )}
                         </div>
                     </>
                 )}

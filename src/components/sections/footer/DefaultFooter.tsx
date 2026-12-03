@@ -31,7 +31,7 @@ export default function DefaultFooter({ title }: FooterProps) {
     const socialLinks = ecomData?.social_links || {};
 
     return (
-        <footer className="w-full bg-white border-t border-gray-100 mt-20 pt-16 pb-12">
+        <footer className="w-full bg-white border-t border-gray-100 mt-12 sm:mt-20 pt-12 sm:pt-16 pb-24 lg:pb-12">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* 1. Main Columns Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-gray-100">

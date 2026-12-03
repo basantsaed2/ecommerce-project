@@ -239,17 +239,17 @@ export default function AddressManager() {
 
             {/* Modal Form */}
             {isFormOpen && (
-                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6">
+                <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 md:p-6">
                     <div className="absolute inset-0 bg-primary/20 backdrop-blur-md" onClick={() => setIsFormOpen(false)} />
 
-                    <div className="relative bg-white w-full max-w-2xl rounded-[40px] shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
-                        <div className="p-8 md:p-10">
-                            <div className="flex items-center justify-between mb-10">
+                    <div className="relative bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl sm:rounded-[40px] shadow-2xl animate-in fade-in zoom-in duration-300">
+                        <div className="p-5 sm:p-8 md:p-10">
+                            <div className="flex items-center justify-between mb-6 sm:mb-10 gap-3">
                                 <div>
-                                    <h3 className="text-3xl font-black text-primary tracking-tighter">
+                                    <h3 className="text-2xl sm:text-3xl font-black text-primary tracking-tighter">
                                         {editingAddress ? t.profile.editAddress : t.profile.newAddress}
                                     </h3>
-                                    <p className="text-gray-400 font-medium text-sm mt-1">{t.profile.addressFormPrompt}</p>
+                                    <p className="text-gray-400 font-medium text-xs sm:text-sm mt-1">{t.profile.addressFormPrompt}</p>
                                 </div>
                                 <button
                                     onClick={() => setIsFormOpen(false)}

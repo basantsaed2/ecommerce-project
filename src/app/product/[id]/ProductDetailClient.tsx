@@ -17,6 +17,7 @@ import Link from 'next/link';
 import {
     getProductAvailableStock,
     getProductPriceInfo,
+    hasProductPurchasableStock,
     findImageForOption,
     isColorVariation,
     getColorHex,
@@ -68,11 +69,8 @@ export default function ProductDetailClient() {
 
     const productQuantity = product?.quantity ?? 0;
 
-    // Product has stock if product.quantity > 0 or if any SKU has stock
-    const hasAvailableStock = productQuantity > 0
-        || (product?.skus?.some(sku => (sku.quantity ?? 0) > 0) ?? false)
-        || (product?.variations?.some(variation => variation.options.some(option => (option.quantity ?? 0) > 0)) ?? false);
-    const hasVariantStock = hasAvailableStock;
+    // Product has purchasable stock only if product has stock AND (if variations exist) at least one valid variation/SKU has stock
+    const hasAvailableStock = hasProductPurchasableStock(product);
 
     const getSkuStock = (sku: any): number => {
         if (!sku) return productQuantity;
@@ -199,16 +197,18 @@ export default function ProductDetailClient() {
     }, [product, currentSkuObj, selectedOptionWithPrice]);
 
     // Stock state
-    const currentStock = getProductAvailableStock(product, {
-        quantity: currentSkuObj?.quantity,
-        selectedVariations: Object.values(selectedOptions).map(optionId => ({ optionId })),
-    }) ?? 0;
+    const currentStock = hasAvailableStock
+        ? (getProductAvailableStock(product, {
+            quantity: currentSkuObj?.quantity,
+            selectedVariations: Object.values(selectedOptions).map(optionId => ({ optionId })),
+        }) ?? 0)
+        : 0;
     const isOutOfStock = !hasAvailableStock || currentStock <= 0;
 
     const isOptionInStock = (optionId: string): boolean => {
         const option = product?.variations?.flatMap(variation => variation.options).find(item => item._id === optionId);
         if (typeof option?.quantity === 'number') return option.quantity > 0;
-        if (!product?.skus) return productQuantity > 0;
+        if (!product?.skus || product.skus.length === 0) return productQuantity > 0;
         return product.skus.some(sku =>
             getSkuStock(sku) > 0 && sku.option_ids.includes(optionId)
         );
@@ -422,11 +422,11 @@ export default function ProductDetailClient() {
                 </div>
             </div>
 
-            <div className="max-w-8xl mx-auto px-4 md:px-12 py-8">
+            <div className="max-w-8xl mx-auto px-3 sm:px-4 md:px-12 py-5 sm:py-8">
                 {/* Back button */}
                 <button
                     onClick={() => router.back()}
-                    className="flex items-center gap-2 text-gray-500 hover:text-primary font-bold transition-colors mb-6 group text-sm"
+                    className="flex items-center gap-2 text-gray-500 hover:text-primary font-bold transition-colors mb-4 sm:mb-6 group text-sm"
                 >
                     <ArrowLeft size={18} className={`group-hover:-translate-x-1 transition-transform ${isRtl ? 'rotate-180' : ''}`} />
                     {t.product.backCatalog}
@@ -434,7 +434,7 @@ export default function ProductDetailClient() {
 
                 {/* Discount Promo Banner */}
                 {priceInfo.hasDiscount && (
-                    <div className="mb-8 p-4 rounded-2xl bg-gradient-to-r from-red-500 via-rose-500 to-pink-500 text-white shadow-lg flex items-center justify-between flex-wrap gap-3">
+                    <div className="mb-6 sm:mb-8 p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-red-500 via-rose-500 to-pink-500 text-white shadow-lg flex items-center justify-between flex-wrap gap-3">
                         <div className="flex items-center gap-3">
                             <span className="p-2 bg-white/20 backdrop-blur-md rounded-xl">
                                 <Tag size={20} className="fill-current" />
@@ -457,8 +457,8 @@ export default function ProductDetailClient() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 xl:gap-16 items-start">
 
                     {/* ─── Left: Image Gallery ─── */}
-                    <div className="space-y-4 md:sticky md:top-6">
-                        <div className="relative bg-white rounded-[32px] border border-gray-100 overflow-hidden shadow-sm aspect-square flex items-center justify-center p-8 group">
+                    <div className="space-y-3 sm:space-y-4 md:sticky md:top-6">
+                        <div className="relative bg-white rounded-2xl sm:rounded-[32px] border border-gray-100 overflow-hidden shadow-sm aspect-square flex items-center justify-center p-4 sm:p-8 group">
                             {/* Badges */}
                             <div className="absolute top-4 left-4 flex flex-col gap-2 z-10">
                                 {priceInfo.hasDiscount && (
@@ -524,10 +524,10 @@ export default function ProductDetailClient() {
                                         <button
                                             key={`${img}-${idx}`}
                                             onClick={() => setSelectedImage(img)}
-                                            className={`relative w-18 h-18 sm:w-20 sm:h-20 rounded-2xl border-2 overflow-hidden bg-white p-1.5 transition-all cursor-pointer ${
+                                            className={`relative w-14 h-14 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl border-2 overflow-hidden bg-white p-1.5 transition-all cursor-pointer ${
                                                 isCurrentActive
                                                     ? 'border-primary shadow-lg ring-2 ring-primary/20 scale-105'
-                                                    : 'border-gray-200/80 hover:border-gray-300 opacity-80 hover:opacity-100 hover:scale-102'
+                                                    : 'border-gray-200/80 hover:border-gray-300 opacity-80 hover:opacity-100'
                                             }`}
                                         >
                                             <img
@@ -561,7 +561,7 @@ export default function ProductDetailClient() {
                                 )}
                             </div>
 
-                            <h1 className="text-3xl md:text-4xl font-black text-[var(--color-text)] leading-tight mb-2">
+                            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-[var(--color-text)] leading-tight mb-2">
                                 {getLocalized(product)}
                             </h1>
                             {product.ar_name && product.name !== product.ar_name && (
@@ -571,29 +571,29 @@ export default function ProductDetailClient() {
                             )}
 
                             {/* Ratings & Status */}
-                            <div className="flex items-center gap-4 text-xs font-bold text-[var(--color-text-muted)]">
+                            <div className="flex items-center flex-wrap gap-3 sm:gap-4 text-xs font-bold text-[var(--color-text-muted)]">
                                 <div className="flex items-center gap-1 text-amber-500">
                                     <Star size={16} className="fill-current" />
                                     <span className="text-[var(--color-text)] font-black">4.8</span>
                                     <span className="text-[var(--color-text-muted)]">({t.product.verifiedProduct})</span>
                                 </div>
                                 <span>•</span>
-                                <div className="flex items-center gap-1 text-emerald-600">
+                                <div className={`flex items-center gap-1 ${inStock ? 'text-emerald-600' : 'text-red-500'}`}>
                                     <CheckCircle2 size={16} />
-                                    <span>{t.product.inStockReady}</span>
+                                    <span>{inStock ? t.product.inStockReady : t.product.outOfStock}</span>
                                 </div>
                             </div>
                         </div>
 
                         {/* Price Card */}
-                        <div className="bg-white border border-gray-100 rounded-[28px] p-6 shadow-sm">
+                        <div className="bg-white border border-gray-100 rounded-2xl sm:rounded-[28px] p-4 sm:p-6 shadow-sm">
                             <div className="flex items-baseline gap-3 mb-2 flex-wrap">
-                                <span className="text-4xl md:text-5xl font-black text-[var(--color-text)] tracking-tight">
+                                <span className="text-3xl sm:text-4xl md:text-5xl font-black text-[var(--color-text)] tracking-tight">
                                     {formatPrice(priceInfo.finalPrice)}
                                 </span>
 
                                 {priceInfo.hasDiscount && (
-                                    <span className="text-xl font-bold text-[var(--color-text-muted)] line-through">
+                                    <span className="text-lg sm:text-xl font-bold text-[var(--color-text-muted)] line-through">
                                         {formatPrice(priceInfo.mainPrice)}
                                     </span>
                                 )}
@@ -609,8 +609,8 @@ export default function ProductDetailClient() {
                         </div>
 
                         {/* Variations Selector */}
-                        {hasVariantStock && product?.variations && product.variations.length > 0 && (
-                            <div className="space-y-5 bg-white border border-gray-100 rounded-[28px] p-6 shadow-sm">
+                        {product?.variations && product.variations.length > 0 && (
+                            <div className="space-y-5 bg-white border border-gray-100 rounded-2xl sm:rounded-[28px] p-4 sm:p-6 shadow-sm">
                                 {product.variations.map(variation => (
                                     <div key={variation._id}>
                                         <div className="flex items-center justify-between mb-3">
@@ -733,63 +733,62 @@ export default function ProductDetailClient() {
                         </div>
 
                         {/* Quantity & Controls */}
-                        <div className={`space-y-4 ${!inStock ? 'opacity-40 pointer-events-none' : ''}`}>
-                            <div className="flex items-center justify-between bg-white border border-gray-100 rounded-[28px] p-5 shadow-sm">
-                                <div>
-                                    <span className="text-xs font-black text-gray-700 uppercase tracking-wider block mb-1">{t.product.quantity}</span>
-                                    <span className="text-xs text-gray-400 font-bold">{t.cart.total}: {formatPrice(priceInfo.finalPrice * quantity)}</span>
+                        {!isOutOfStock ? (
+                            <div className="space-y-4">
+                                <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-gray-100 rounded-2xl sm:rounded-[28px] p-4 sm:p-5 shadow-sm">
+                                    <div>
+                                        <span className="text-xs font-black text-gray-700 uppercase tracking-wider block mb-1">{t.product.quantity}</span>
+                                        <span className="text-xs text-gray-400 font-bold">{t.cart.total}: {formatPrice(priceInfo.finalPrice * quantity)}</span>
+                                    </div>
+                                    <div className="flex items-center gap-3 bg-gray-50 border border-gray-100 rounded-2xl p-1.5 shadow-inner">
+                                        <button
+                                            onClick={() => setQuantity(q => Math.max(1, q - 1))}
+                                            className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center bg-white border border-gray-100 rounded-xl text-primary hover:text-primary hover:shadow-md transition-all active:scale-90"
+                                        >
+                                            <Minus size={16} strokeWidth={2.5} />
+                                        </button>
+                                        <span className="w-8 text-center font-black text-lg text-primary">{quantity}</span>
+                                        <button
+                                            onClick={() => setQuantity(q => Math.min(currentStock, q + 1))}
+                                            className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center bg-white border border-gray-100 rounded-xl text-primary hover:text-primary hover:shadow-md transition-all active:scale-90"
+                                        >
+                                            <Plus size={16} strokeWidth={2.5} />
+                                        </button>
+                                    </div>
                                 </div>
-                                <div className="flex items-center gap-3 bg-gray-50 border border-gray-100 rounded-2xl p-1.5 shadow-inner">
+
+                                {/* CTA Action Buttons */}
+                                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                                     <button
-                                        onClick={() => setQuantity(q => Math.max(1, q - 1))}
-                                        className="w-10 h-10 flex items-center justify-center bg-white border border-gray-100 rounded-xl text-primary hover:text-primary hover:shadow-md transition-all active:scale-90"
+                                        onClick={handleAddToCart}
+                                        disabled={isAddingToCart || isBuyingNow}
+                                        className="flex-1 py-3.5 sm:py-4 px-5 sm:px-6 rounded-[1.25rem] font-black text-sm sm:text-base flex items-center justify-center gap-3 transition-all active:scale-[0.98] border-2 bg-white text-primary border-primary hover:bg-primary hover:text-[var(--color-on-primary)] shadow-lg shadow-primary/10 hover:shadow-primary/25 disabled:opacity-60"
                                     >
-                                        <Minus size={16} strokeWidth={2.5} />
+                                        {isAddingToCart
+                                            ? <Loader2 size={20} className="animate-spin" />
+                                            : <ShoppingCart size={20} strokeWidth={2.5} />
+                                        }
+                                        {isAddingToCart ? t.product.addingToCart : t.product.addToCart}
                                     </button>
-                                    <span className="w-8 text-center font-black text-lg text-primary">{quantity}</span>
+
                                     <button
-                                        onClick={() => setQuantity(q => Math.min(currentStock, q + 1))}
-                                        className="w-10 h-10 flex items-center justify-center bg-white border border-gray-100 rounded-xl text-primary hover:text-primary hover:shadow-md transition-all active:scale-90"
+                                        onClick={handleBuyNow}
+                                        disabled={isAddingToCart || isBuyingNow}
+                                        className="flex-1 py-3.5 sm:py-4 px-5 sm:px-6 rounded-[1.25rem] font-black text-sm sm:text-base flex items-center justify-center gap-3 transition-all active:scale-[0.98] border-2 bg-primary text-[var(--color-on-primary)] border-primary hover:brightness-90 shadow-xl shadow-primary/20 hover:shadow-primary/25 disabled:opacity-60"
                                     >
-                                        <Plus size={16} strokeWidth={2.5} />
+                                        {isBuyingNow
+                                            ? <Loader2 size={20} className="animate-spin" />
+                                            : <Zap size={20} strokeWidth={2.5} />
+                                        }
+                                        {isBuyingNow ? t.product.processing : t.product.buyNow}
                                     </button>
                                 </div>
                             </div>
-
-                            {/* CTA Action Buttons */}
-                            <div className="flex flex-col sm:flex-row gap-4">
-                                <button
-                                    onClick={handleAddToCart}
-                                    disabled={!inStock || isAddingToCart || isBuyingNow}
-                                    className={`flex-1 py-4 px-6 rounded-[1.25rem] font-black text-base flex items-center justify-center gap-3 transition-all active:scale-[0.98] border-2 ${inStock
-                                        ? 'bg-white text-primary border-primary hover:bg-primary hover:text-[var(--color-on-primary)] shadow-lg shadow-primary/10 hover:shadow-primary/25'
-                                        : 'bg-gray-100 text-gray-300 border-gray-100 cursor-not-allowed'
-                                        }`}
-                                >
-                                    {isAddingToCart
-                                        ? <Loader2 size={20} className="animate-spin" />
-                                        : <ShoppingCart size={20} strokeWidth={2.5} />
-                                    }
-                                    {isAddingToCart ? t.product.addingToCart : (!inStock ? t.product.outOfStock : t.product.addToCart)}
-                                </button>
-
-                                <button
-                                    onClick={handleBuyNow}
-                                    disabled={!inStock || isAddingToCart || isBuyingNow}
-                                    className={`flex-1 py-4 px-6 rounded-[1.25rem] font-black text-base flex items-center justify-center gap-3 transition-all active:scale-[0.98] border-2 ${inStock
-                                        ? 'bg-primary text-[var(--color-on-primary)] border-primary hover:brightness-90 shadow-xl shadow-primary/20 hover:shadow-primary/25'
-                                        : 'bg-gray-100 text-gray-300 border-gray-100 cursor-not-allowed'
-                                        }`}
-                                >
-                                    {isBuyingNow
-                                        ? <Loader2 size={20} className="animate-spin" />
-                                        : <Zap size={20} strokeWidth={2.5} />
-                                    }
-                                    {isBuyingNow ? t.product.processing : (!inStock ? t.product.soldOut : t.product.buyNow)}
-                                </button>
+                        ) : (
+                            <div className="rounded-2xl sm:rounded-[28px] border border-red-200 bg-red-50 px-6 py-4 text-center text-sm sm:text-base font-black uppercase tracking-wider text-red-600 shadow-sm">
+                                {t.product.outOfStock}
                             </div>
-
-                        </div>
+                        )}
                     </div>
                 </div>
 

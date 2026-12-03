@@ -45,28 +45,28 @@ export default function DefaultProducts({
     if (allProducts.length === 0 && !hasNextPage) return null;
 
     return (
-        <section className="w-full px-4 py-12 sm:px-6 relative">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <section className="w-full px-3 sm:px-6 py-8 sm:py-12 relative">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-10 gap-3 sm:gap-4">
                 <div>
-                    <div className="flex items-center gap-2 mb-2">
-                        <Sparkles size={16} className="text-[var(--color-text-muted)]" />
-                        <span className="text-xs font-black uppercase tracking-widest text-[var(--color-text-muted)]">
+                    <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
+                        <Sparkles size={15} className="text-[var(--color-text-muted)]" />
+                        <span className="text-[11px] sm:text-xs font-black uppercase tracking-widest text-[var(--color-text-muted)]">
                             {subtitle || t.sections.handpickedForYou}
                         </span>
                     </div>
-                    <h2 className="text-3xl md:text-4xl font-black text-[var(--color-text)] tracking-tight">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[var(--color-text)] tracking-tight">
                         {title || (searchQuery ? `${t.sections.featuredSearchResults} (${filteredProducts.length})` : t.sections.featuredProductsHeading)}
                     </h2>
                 </div>
             </div>
 
             {filteredProducts.length === 0 ? (
-                <div className="text-center py-16 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-3xl">
+                <div className="text-center py-12 sm:py-16 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-3xl">
                     <p className="text-[var(--color-text-muted)] font-medium">{t.sections.noProductsMatching}</p>
                 </div>
             ) : (
                 <>
-                    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
                         {filteredProducts.map((product) => (
                             <ProductCard key={product._id} product={product} />
                         ))}

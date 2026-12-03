@@ -42,13 +42,13 @@ export default function ModernCategories({
     if (categories.length === 0) return null;
 
     return (
-        <section className="w-full px-4 py-12 sm:px-6">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <section className="w-full px-3 py-8 sm:py-12 sm:px-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-3 sm:gap-4">
                 <div>
                     <span className="text-xs font-black uppercase tracking-widest text-secondary block mb-1">
                         {subtitle || t.sections.categoryOverview}
                     </span>
-                    <h2 className="text-3xl md:text-4xl font-black text-primary tracking-tight">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-primary tracking-tight">
                         {title || t.sections.featuredCategories}
                     </h2>
                 </div>
@@ -60,12 +60,12 @@ export default function ModernCategories({
                 </Link>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
                 {categories.slice(0, 8).map((cat) => (
                     <Link
                         key={cat._id}
                         href={`/categories?id=${cat._id}`}
-                        className="group relative h-48 sm:h-56 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100"
+                        className="group relative h-40 sm:h-56 rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100"
                     >
                         <img
                             src={cat.image || logoUrl || undefined}

@@ -34,8 +34,8 @@ export default function ProductsPage() {
     }
 
     return (
-        <main className="mx-auto min-h-[70vh] max-w-[1400px] px-4 py-12 sm:px-6 lg:px-8">
-            <h1 className="mb-8 text-3xl font-black text-primary sm:text-4xl">{t.sections.allProducts}</h1>
+        <main className="mx-auto min-h-[70vh] max-w-[1400px] px-3 py-8 sm:px-6 sm:py-12 lg:px-8">
+            <h1 className="mb-6 sm:mb-8 text-2xl font-black text-primary sm:text-4xl">{t.sections.allProducts}</h1>
 
             {products.length === 0 ? (
                 <div className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-gray-200 bg-gray-50 px-6 py-20 text-center">
@@ -44,7 +44,7 @@ export default function ProductsPage() {
                 </div>
             ) : (
                 <>
-                    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4 xl:grid-cols-5">
+                    <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4 xl:grid-cols-5">
                         {products.map((product) => <ProductCard key={product._id} product={product} />)}
                     </div>
 

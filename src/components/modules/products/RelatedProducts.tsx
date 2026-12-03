@@ -25,15 +25,15 @@ export default function RelatedProducts({ currentProductId, categoryId }: Relate
     if (related.length === 0) return null;
 
     return (
-        <section className="w-full mt-14 mb-8">
-            <div className="flex items-center gap-2 mb-6">
+        <section className="w-full mt-10 sm:mt-14 mb-8">
+            <div className="flex items-center gap-2 mb-5 sm:mb-6">
                 <Sparkles size={20} className="text-secondary" />
-                <h3 className="text-2xl font-black text-primary tracking-tight">
+                <h3 className="text-xl sm:text-2xl font-black text-primary tracking-tight">
                     {t.sections.youMayAlsoLike}
                 </h3>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
                 {related.map((product) => (
                     <ProductCard key={product._id} product={product} />
                 ))}

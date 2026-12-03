@@ -52,12 +52,12 @@ export default function AboutPage() {
             <section className="relative overflow-hidden bg-primary text-white">
                 <div className="absolute -right-24 -top-32 h-80 w-80 rounded-full bg-secondary/30 blur-3xl" />
                 <div className="absolute -bottom-40 left-1/3 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
-                <div className="relative mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-28">
+                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-14 md:px-10 md:py-28">
                     <div className="max-w-3xl">
-                        <p className="mb-5 text-xs font-black uppercase tracking-[0.3em] text-secondary">
+                        <p className="mb-4 sm:mb-5 text-xs font-black uppercase tracking-[0.3em] text-secondary">
                             {t.aboutPage.about} {storeName || t.aboutPage.ourStore}
                         </p>
-                        <h1 className="text-4xl font-black tracking-tight md:text-7xl">
+                        <h1 className="text-3xl sm:text-5xl font-black tracking-tight md:text-7xl">
                             {header?.title || storeName || t.aboutPage.ourStore}
                         </h1>
                         <p className="mt-6 max-w-2xl text-base leading-8 text-white/75 md:text-lg">
@@ -67,8 +67,8 @@ export default function AboutPage() {
                 </div>
             </section>
 
-            <section className="mx-auto grid max-w-7xl gap-8 px-6 py-12 md:px-10 md:py-20 lg:grid-cols-[1.15fr_0.85fr]">
-                <div className="rounded-[2rem] border border-gray-100 bg-white p-8 shadow-xl shadow-gray-200/40 md:p-12">
+            <section className="mx-auto grid max-w-7xl gap-6 sm:gap-8 px-4 sm:px-6 py-10 md:px-10 md:py-20 lg:grid-cols-[1.15fr_0.85fr]">
+                <div className="rounded-3xl sm:rounded-[2rem] border border-gray-100 bg-white p-6 shadow-xl shadow-gray-200/40 md:p-12">
                     <div className="mb-8 flex items-center gap-4">
                         {footer?.logo || logoUrl ? (
                             <img
