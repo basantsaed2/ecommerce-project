@@ -12,7 +12,7 @@ export default function FooterWrapper() {
 
     // Hide footer on auth pages
     const authRoutes = ['/login', '/signup'];
-    if (authRoutes.includes(pathname)) return null;
+    if (authRoutes.includes(pathname) || pathname === '/menu') return null;
 
     // Check if footer section is enabled in store settings
     const footerSection = settings.sections?.find((s) => s.key === 'footer');

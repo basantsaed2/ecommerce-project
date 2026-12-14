@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
-    Home, Grid, Heart, ShoppingCart, User,
+    Home, Grid, Heart, ShoppingCart, User, UtensilsCrossed,
     Menu, X, Briefcase, LogIn, LogOut, Package, Sun, Moon, Info
 } from 'lucide-react';
 import { useSelector, useDispatch } from 'react-redux';
@@ -79,6 +79,7 @@ export default function Navbar() {
         about: { name: t.nav.about, href: '/about', icon: Info },
         category: { name: t.nav.categories, href: '/categories', icon: Grid },
         categories: { name: t.nav.categories, href: '/categories', icon: Grid },
+        menu: { name: t.nav.menu, href: '/menu', icon: UtensilsCrossed },
         products: { name: t.nav.products, href: '/products', icon: ShoppingCart },
         product: { name: t.nav.products, href: '/products', icon: ShoppingCart },
         brands: { name: t.nav.brands, href: '/brands', icon: Briefcase },
@@ -86,7 +87,7 @@ export default function Navbar() {
         'track-order': { name: t.nav.trackOrder, href: '/order-tracking', icon: Package },
         'order-tracking': { name: t.nav.trackOrder, href: '/order-tracking', icon: Package },
     };
-    const fallbackLinks = ['home', 'category', 'brands', 'track-order'];
+    const fallbackLinks = ['home', 'category', 'menu', 'brands', 'track-order'];
     const navLinks = (headerLinks.length ? headerLinks : fallbackLinks)
         .map((link) => {
             const normalizedLink = link.toLowerCase().trim();
@@ -96,6 +97,9 @@ export default function Navbar() {
                 icon: Grid,
             };
         });
+    if (!navLinks.some((link) => link.href === '/menu')) {
+        navLinks.push(linkConfig.menu);
+    }
 
     const handleLogout = () => {
         dispatch(logout());
@@ -104,7 +108,7 @@ export default function Navbar() {
     };
 
     const authRoutes = ["/login", "/signup"];
-    if (authRoutes.includes(pathname)) return null;
+    if (authRoutes.includes(pathname) || pathname === '/menu') return null;
     const hasHomePageHeader = templateSlug === 'marwan' || templateSlug === 'example';
     if (hasHomePageHeader && pathname === '/') return null;
     if (templateSlug === 'marwan') return <MarwanHeader />;
@@ -231,6 +235,10 @@ export default function Navbar() {
                 <Link href="/categories" className={`flex flex-col items-center gap-1 min-w-0 transition-colors ${isActive('/categories') ? 'text-primary' : 'text-gray-400'}`}>
                     <Grid size={20} />
                     <span className="text-[10px] font-bold truncate max-w-[60px]">{t.nav.categories}</span>
+                </Link>
+                <Link href="/menu" className={`flex flex-col items-center gap-1 min-w-0 transition-colors ${isActive('/menu') ? 'text-primary' : 'text-gray-400'}`}>
+                    <UtensilsCrossed size={20} />
+                    <span className="text-[10px] font-bold truncate max-w-[60px]">{t.nav.menu}</span>
                 </Link>
                 <Link href="/cart" className={`relative flex flex-col items-center gap-1 min-w-0 transition-colors ${isActive('/cart') || isActive('/checkout') ? 'text-primary' : 'text-gray-400'}`}>
                     <ShoppingCart size={20} />

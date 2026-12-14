@@ -45,6 +45,7 @@ const HEADER_LINKS: Record<string, { label: string; href: string }> = {
     product: { label: 'products', href: '/products' },
     categories: { label: 'categories', href: '/categories' },
     category: { label: 'categories', href: '/categories' },
+    menu: { label: 'menu', href: '/menu' },
     brands: { label: 'brands', href: '/brands' },
     brand: { label: 'brands', href: '/brands' },
     'track-order': { label: 'trackOrder', href: '/order-tracking' },
@@ -111,13 +112,14 @@ export default function MarwanHeader({
     const announcementText = headerData.announcement || '';
 
     const navItems = useMemo<HeaderNavItem[]>(() => {
-        if (isHome && homeNavItems) return homeNavItems;
+        const configuredLinks = isHome && homeNavItems
+            ? homeNavItems
+            : headerData.links?.length
+                ? headerData.links
+                : ['home', 'about', 'products', 'categories', 'menu', 'brands'];
 
-        const configuredLinks = headerData.links?.length
-            ? headerData.links
-            : ['home', 'about', 'products', 'categories', 'brands'];
-
-        return configuredLinks.map((key) => {
+        const configuredItems = configuredLinks.map((key) => {
+            if (typeof key !== 'string') return key;
             const normalizedKey = key.toLowerCase().trim();
             const configured = HEADER_LINKS[normalizedKey];
             return configured
@@ -132,6 +134,9 @@ export default function MarwanHeader({
                     href: `/${normalizedKey.replace(/\s+/g, '-')}`,
                 };
         });
+        return configuredItems.some((item) => item.href === '/menu')
+            ? configuredItems
+            : [...configuredItems, { key: 'menu', label: t.nav.menu, href: '/menu' }];
     }, [headerData.links, homeNavItems, isHome, t.nav]);
 
     const setSearchValue = (value: string) => {
