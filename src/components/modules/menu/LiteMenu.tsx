@@ -75,10 +75,12 @@ export default function LiteMenu() {
         : '/about';
     const isExternalBranchLink = branchHref.startsWith('http');
 
-    // Price visibility, controlled by the backend (store-settings -> avaliablePrice)
+    // Price visibility, controlled by the backend.
     const showPrice = parseAvailablePrice(
-        (settings as unknown as { avaliablePrice?: unknown })?.avaliablePrice
-            ?? (ecommerceData as unknown as { avaliablePrice?: unknown } | undefined)?.avaliablePrice
+        settings.avaliablePrice
+            ?? settings.availablePrice
+            ?? ecommerceData?.avaliablePrice
+            ?? ecommerceData?.availablePrice
     );
 
     const categories = useMemo(() => categoriesQuery.data ?? [], [categoriesQuery.data]);
@@ -181,13 +183,15 @@ export default function LiteMenu() {
                     </div>
 
                     <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#f4f4f5] pt-5">
-                        <Link
-                            href="/products"
-                            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-white transition hover:opacity-90 sm:flex-none"
-                        >
-                            <ShoppingBag size={17} />
-                            {isRtl ? 'اطلب الآن' : 'Order now'}
-                        </Link>
+                        {showPrice && (
+                            <Link
+                                href="/products"
+                                className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-white transition hover:opacity-90 sm:flex-none"
+                            >
+                                <ShoppingBag size={17} />
+                                {isRtl ? 'اطلب الآن' : 'Order now'}
+                            </Link>
+                        )}
                         {/* <a
                             href={branchHref}
                             target={isExternalBranchLink ? '_blank' : undefined}

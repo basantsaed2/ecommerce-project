@@ -92,6 +92,8 @@ export interface EcommerceData {
     phone?: string;
     address?: string;
     bio?: string;
+    avaliablePrice?: boolean | string;
+    availablePrice?: boolean | string;
 }
 
 export type FontStyleOption = 
@@ -169,6 +171,8 @@ export interface StoreSettings {
     colors: StoreColors;
     sections: StoreSection[];
     ecommerceData?: EcommerceData[];
+    avaliablePrice?: boolean | string;
+    availablePrice?: boolean | string;
     createdAt?: string;
     updatedAt?: string;
     __v?: number;

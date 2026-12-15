@@ -16,6 +16,15 @@ import MarwanHeader from '@/components/layout/MarwanHeader';
 
 const headerActionClassName = `${HEADER_ACTION_BASE_CLASS} border-gray-200 bg-white text-primary hover:border-gray-400 hover:bg-gray-50 hover:text-black`;
 
+function parseAvailablePrice(value: unknown): boolean {
+    if (value === undefined || value === null) return true;
+    if (typeof value === 'string') {
+        const normalized = value.trim().toLowerCase();
+        return normalized !== 'false' && normalized !== '0' && normalized !== '';
+    }
+    return Boolean(value);
+}
+
 type HeaderThemeStyle = React.CSSProperties & {
     '--store-header-bg': string;
     '--store-header-surface': string;
@@ -108,6 +117,13 @@ export default function Navbar() {
     };
 
     const authRoutes = ["/login", "/signup"];
+    const showPrice = parseAvailablePrice(
+        settings.avaliablePrice
+            ?? settings.availablePrice
+            ?? settings.ecommerceData?.[0]?.avaliablePrice
+            ?? settings.ecommerceData?.[0]?.availablePrice
+    );
+    if (!showPrice) return null;
     if (authRoutes.includes(pathname) || pathname === '/menu') return null;
     const hasHomePageHeader = templateSlug === 'marwan' || templateSlug === 'example';
     if (hasHomePageHeader && pathname === '/') return null;
